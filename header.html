@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>AgriStack Header · Smart Agriculture</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #eef3e6;
+            min-height: 100vh;
+            color: #1e3a2f;
+            overflow-x: hidden;
+        }
+
+        /* Spacer to show scroll effect */
+        .scroll-space {
+            height: 200vh;
+            width: 100%;
+        }
+
+        /* ----- HEADER WITH SOLID COLOR INITIALLY, GLASS ON SCROLL (ANY DIRECTION) ----- */
+        .agri-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10000;
+            /* INITIAL STATE: SOLID LIGHT GREEN COLOR (no glass) */
+            background: #c8e6b5;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border-bottom: 1px solid rgba(80, 110, 60, 0.3);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        /* SCROLLED STATE: Premium glass effect - More transparent for better visibility */
+        .agri-header.scrolled {
+            background: rgba(200, 230, 181, 0.65);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border-bottom: 2px solid #e6b422;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Text colors for solid state (initial - at top) */
+        .agri-header:not(.scrolled) .nav-center li a {
+            color: #1e3a2f;
+        }
+
+        .agri-header:not(.scrolled) .btn-login {
+            border-color: #1e3a2f;
+            color: #1e3a2f;
+        }
+
+        .agri-header:not(.scrolled) .hamburger {
+            color: #1e3a2f;
+        }
+
+        /* Text colors for scrolled state (glass) - slightly darker for better readability */
+        .agri-header.scrolled .nav-center li a {
+            color: #1e3a2f;
+            font-weight: 700;
+        }
+        
+        .agri-header.scrolled .btn-login {
+            border-color: #1e3a2f;
+            color: #1e3a2f;
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .agri-header.scrolled .btn-login:hover {
+            background: #e6b422;
+            color: #1e3a2f;
+            border-color: #e6b422;
+        }
+        
+        .agri-header.scrolled .hamburger {
+            color: #1e3a2f;
+        }
+
+        /* Logo shadow adjustment for different states */
+        .agri-header .logo-img {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            transition: filter 0.3s;
+        }
+        
+        .agri-header.scrolled .logo-img {
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15));
+        }
+
+        /* Hover effects - same for both states */
+        .nav-center li a:hover {
+            color: #e6b422 !important;
+            text-shadow: 0 0 6px rgba(230, 180, 34, 0.5);
+            background: rgba(230, 180, 34, 0.15);
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 120px;
+            gap: 1rem;
+        }
+
+        /* LEFT SIDE - Logo with logo2.webp */
+        .logo {
+            flex-shrink: 0;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            height: 100px;
+            transition: opacity 0.2s;
+        }
+        
+        .logo-img {
+            height: 100%;
+            width: auto;
+            max-width: 380px;
+            object-fit: contain;
+            transition: filter 0.2s, opacity 0.2s;
+        }
+        
+        .logo a:hover .logo-img {
+            opacity: 0.85;
+            filter: drop-shadow(0 0 8px #e6b422);
+        }
+
+        /* MIDDLE - Navigation buttons (5 buttons) */
+        .nav-center {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 0.5rem;
+            margin: 0 auto;
+        }
+        
+        .nav-center li a {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+            background: transparent;
+            text-transform: uppercase;
+            border-radius: 40px;
+        }
+
+        /* RIGHT SIDE - Login and Get Started buttons */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-shrink: 0;
+        }
+        
+        .btn-login {
+            background: transparent;
+            border: 1.8px solid;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .btn-login i {
+            font-size: 0.85rem;
+        }
+        
+        .btn-login:hover {
+            border-color: #e6b422;
+            color: #e6b422;
+            transform: translateY(-1px);
+            background: rgba(230, 180, 34, 0.15);
+        }
+
+        .btn-get-started {
+            background: linear-gradient(135deg, #3c8d5e, #e6b422);
+            color: white;
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            white-space: nowrap;
+            border: none;
+            box-shadow: 0 6px 14px rgba(60, 141, 94, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .btn-get-started:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(230, 180, 34, 0.4);
+            background: linear-gradient(135deg, #2f6b47, #d4a017);
+        }
+
+        /* Hamburger menu (mobile only) */
+        .hamburger {
+            display: none;
+            font-size: 2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        
+        .hamburger:hover {
+            color: #e6b422 !important;
+        }
+
+        /* Fullscreen mobile menu */
+        .fullscreen-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(30, 58, 47, 0.98);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            z-index: 20000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5rem;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            visibility: hidden;
+        }
+        
+        .fullscreen-menu.active {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 3rem;
+            background: transparent;
+            border: none;
+            color: #e6b422;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .close-menu:hover {
+            color: #f5d742;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            width: 80%;
+            max-width: 350px;
+            text-align: center;
+        }
+        
+        .mobile-nav-links a {
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fef9e6;
+            transition: color 0.2s;
+            background: transparent;
+            padding: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .mobile-nav-links a:hover {
+            color: #e6b422;
+        }
+
+        .mobile-actions {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .mobile-actions .btn-login {
+            font-size: 1.2rem;
+            padding: 0.7rem 2rem;
+            border-width: 2px;
+            border-color: #e6b422;
+            color: #fef9e6;
+            background: transparent;
+        }
+        
+        .mobile-actions .btn-get-started {
+            font-size: 1.2rem;
+            padding: 0.8rem 2.2rem;
+        }
+
+        /* Responsive breakpoints */
+        @media screen and (max-width: 1050px) {
+            .nav-center li a {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.85rem;
+            }
+            .btn-login, .btn-get-started {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.8rem;
+            }
+            .logo a {
+                height: 95px;
+            }
+            .logo-img {
+                max-width: 340px;
+            }
+            .navbar {
+                height: 115px;
+            }
+        }
+
+        @media screen and (max-width: 950px) {
+            .nav-center, .nav-right {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .navbar {
+                padding: 0 1.5rem;
+                height: 130px;
+            }
+            .logo a {
+                height: 105px;
+            }
+            .logo-img {
+                max-width: 320px;
+            }
+        }
+
+        @media screen and (max-width: 550px) {
+            .navbar {
+                padding: 0 1rem;
+                height: 120px;
+            }
+            .logo a {
+                height: 95px;
+            }
+            .logo-img {
+                max-width: 280px;
+            }
+            .hamburger {
+                font-size: 2.2rem;
+            }
+            .mobile-nav-links a {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media screen and (max-width: 400px) {
+            .logo a {
+                height: 85px;
+            }
+            .logo-img {
+                max-width: 250px;
+            }
+            .navbar {
+                height: 110px;
+            }
+        }
+
+        /* Prevent horizontal overflow */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER - SOLID GREEN INITIALLY, GLASS ON ANY SCROLL (UP OR DOWN) -->
+<header class="agri-header" id="agriHeader">
+    <nav class="navbar">
+        <!-- LEFT: Logo logo2.webp redirects to index.html -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo2.webp" alt="Stackly Agriculture" class="logo-img" onerror="this.onerror=null; this.src='https://placehold.co/380x100/2b6e47/white?text=AgriStack';">
+            </a>
+        </div>
+
+        <!-- MIDDLE: 5 nav buttons -->
+        <ul class="nav-center">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="crop-insights.html">CROP INSIGHTS</a></li>
+            <li><a href="smart-farming.html">SMART FARMING</a></li>
+            <li><a href="soil-health.html">SOIL HEALTH</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+
+        <!-- RIGHT: Login and Get Started buttons -->
+        <div class="nav-right">
+            <a href="login.html" class="btn-login"><i class="fas fa-user-check"></i> LOGIN</a>
+            <a href="signup.html" class="btn-get-started"><i class="fas fa-seedling"></i> GET STARTED →</a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+</header>
+
+<!-- Fullscreen Mobile Menu -->
+<div class="fullscreen-menu" id="fullscreenMenu">
+    <button class="close-menu" id="closeMenuBtn" aria-label="Close">
+        <i class="fas fa-times"></i>
+    </button>
+
+    <div class="mobile-nav-links">
+        <a href="index.html">HOME</a>
+        <a href="crop-insights.html">CROP INSIGHTS</a>
+        <a href="smart-farming.html">SMART FARMING</a>
+        <a href="soil-health.html">SOIL HEALTH</a>
+        <a href="contact.html">CONTACT</a>
+    </div>
+
+    <div class="mobile-actions">
+        <a href="login.html" class="btn-login"><i class="fas fa-user-check"></i> LOGIN</a>
+        <a href="signup.html" class="btn-get-started"><i class="fas fa-seedling"></i> GET STARTED →</a>
+    </div>
+</div>
+
+<script>
+    (function() {
+        
+        const header = document.getElementById('agriHeader');
+        const hamburger = document.getElementById('hamburgerBtn');
+        const fullscreenMenu = document.getElementById('fullscreenMenu');
+        const closeBtn = document.getElementById('closeMenuBtn');
+
+        // Scroll handler: activates glass effect on ANY scroll movement (up OR down)
+        function handleScroll() {
+            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // If user has scrolled (either direction) - add glass effect
+            if (currentScroll > 0) {
+                header.classList.add('scrolled');
+            } else {
+                // Only remove glass effect when scrolled back to the very top (scroll position = 0)
+                header.classList.remove('scrolled');
+            }
+        }
+        
+        // Initial check
+        handleScroll();
+        
+        // Add scroll event listener
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('resize', handleScroll);
+
+        // Open mobile menu with body overflow hidden
+        if (hamburger) {
+            hamburger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                fullscreenMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+
+        // Close menu function
+        function closeMenu() {
+            fullscreenMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close via X button
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeMenu);
+        }
+
+        // Close via Escape key
+        window.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && fullscreenMenu.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+
+        // Close menu when any mobile navigation link or action button is clicked
+        document.querySelectorAll('.mobile-nav-links a, .mobile-actions a').forEach(link => {
+            link.addEventListener('click', function() {
+                closeMenu();
+            });
+        });
+
+        // Responsive: if window width > 950px and menu is open, close it
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 950 && fullscreenMenu.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>GrowerHub | Farmer Dashboard - Smart Farm Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Outfit', sans-serif;
+      background: linear-gradient(135deg, #eef3e6 0%, #dce8cd 100%);
+      color: #1e3a2f;
+      overflow-x: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Header Navbar - LIGHT GREEN COLOR */
+    .header {
+      background: #c8e6b5;  /* Light fresh green for navbar */
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Logo Section - NO background color added to logo (image itself) */
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-area img {
+      height: 85px;
+      width: auto;
+      background: transparent; /* No background color for logo */
+      padding: 0;
+      border-radius: 0px;
+      transition: all 0.3s ease;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e3a2f;
+    }
+
+    .logo-text span {
+      color: #b87c1a;
+    }
+
+    /* Navigation Buttons - white & yellow/gold styling */
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      background: #ffffff;  /* white background for buttons */
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2c5e3f;
+      cursor: pointer;
+      border-radius: 40px;
+      transition: all 0.3s;
+      font-family: inherit;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .nav-btn i {
+      margin-right: 8px;
+      color: #e6b422; /* yellow/gold icon */
+    }
+
+    .nav-btn:hover {
+      background: #ffecb3;  /* soft yellow on hover - ensures icons visible */
+      color: #1e3a2f;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: #e6b422;  /* yellow/gold active state */
+      color: #1e3a2f;
+      box-shadow: 0 4px 12px rgba(230, 180, 34, 0.4);
+    }
+
+    .nav-btn.active i {
+      color: #1e3a2f;
+    }
+
+    /* Right Actions Buttons - white/yellow style - Using anchor tags */
+    .right-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-shrink: 0;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .back-home-link {
+      background: #ffffff;
+      border: 1px solid #d4e0c4;
+      color: #2c5e3f;
+    }
+
+    .back-home-link:hover {
+      background: #e6b422;
+      color: #1e3a2f;
+      border-color: #e6b422;
+      transform: translateY(-2px);
+    }
+
+    .back-login-link {
+      background: #e6b422;
+      color: #1e3a2f;
+      border: 1px solid #e6b422;
+    }
+
+    .back-login-link:hover {
+      background: #ffd966;
+      border-color: #ffd966;
+      transform: translateY(-2px);
+      color: #1e3a2f;
+    }
+
+    /* Main Container - No horizontal overflow */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* Dashboard Title */
+    .dashboard-title {
+      margin-bottom: 24px;
+      border-left: 5px solid #e6b422;
+      padding-left: 20px;
+    }
+
+    .dashboard-title h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1e3a2f;
+    }
+
+    .dashboard-title p {
+      color: #5a7c68;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Welcome Section */
+    .welcome-section {
+      background: linear-gradient(135deg, #e6b42210, #3c8d5e10);
+      border-radius: 24px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(230, 180, 34, 0.2);
+    }
+
+    .welcome-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1e3a2f;
+    }
+
+    .welcome-section p {
+      color: #5a7c68;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Stats Cards - Farmer specific */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border: 1px solid rgba(60, 141, 94, 0.15);
+      transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(60, 141, 94, 0.15);
+      border-color: #e6b422;
+    }
+
+    .stat-icon {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, #3c8d5e20, #e6b42220);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #3c8d5e;
+    }
+
+    .stat-content h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #e6b422;
+    }
+
+    .stat-content p {
+      color: #5a7c68;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Quick Stats Bar */
+    .quick-stats-bar {
+      background: white;
+      border-radius: 60px;
+      padding: 16px 28px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #d4e0c4;
+    }
+
+    .quick-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quick-stat-label {
+      color: #5a7c68;
+      font-size: 0.85rem;
+    }
+
+    .quick-stat-value {
+      font-weight: 700;
+      background: linear-gradient(135deg, #3c8d5e10, #e6b42210);
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #3c8d5e;
+    }
+
+    /* Charts Row */
+    .charts-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .chart-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid #d4e0c4;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      width: 100%;
+    }
+
+    .chart-card h3 {
+      font-size: 1rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #1e3a2f;
+    }
+
+    .chart-card h3 i {
+      color: #e6b422;
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: auto;
+      min-height: 200px;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto !important;
+      width: 100% !important;
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e3a2f;
+    }
+
+    .section-header a {
+      color: #e6b422;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .section-header a:hover {
+      color: #b87c1a;
+      transform: translateX(3px);
+    }
+
+    /* Task Cards - Farmer tasks */
+    .task-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-item {
+      background: white;
+      border-radius: 20px;
+      padding: 16px 20px;
+      border: 1px solid #d4e0c4;
+      transition: all 0.2s;
+    }
+
+    .task-item:hover {
+      border-color: #e6b422;
+      box-shadow: 0 4px 12px rgba(230, 180, 34, 0.1);
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .task-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e3a2f;
+    }
+
+    .task-priority {
+      background: #e6b42210;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: #e6b422;
+      font-weight: 600;
+    }
+
+    .task-desc {
+      font-size: 0.85rem;
+      color: #5a7c68;
+      margin-bottom: 12px;
+    }
+
+    .task-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .task-date {
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: #5a7c68;
+      background: #f0f5ea;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .status-today { background: #fff3e0; color: #f57c00; }
+    .status-upcoming { background: #e8f5e9; color: #2e7d32; }
+
+    /* Right Column Cards */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid #d4e0c4;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1e3a2f;
+    }
+
+    .weather-temp {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #e6b422;
+    }
+
+    .weather-detail {
+      font-size: 0.85rem;
+      color: #5a7c68;
+      margin-top: 5px;
+    }
+
+    .crop-tip {
+      background: #fef7e0;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+    }
+
+    .queue-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #d4e0c4;
+    }
+
+    .queue-item:last-child {
+      border-bottom: none;
+    }
+
+    .queue-title {
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .queue-sub {
+      font-size: 0.7rem;
+      color: #5a7c68;
+    }
+
+    /* Action Buttons - All using anchor tags */
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      background: #f0f5e8;
+      border: 1px solid #d4e0c4;
+      padding: 10px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      color: #1e3a2f;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn i {
+      color: #e6b422;
+    }
+
+    .action-btn:hover {
+      background: #e6b422;
+      color: #1e3a2f;
+      border-color: #e6b422;
+      transform: translateY(-2px);
+    }
+
+    /* Content Sections */
+    .content-section {
+      display: block;
+    }
+
+    .content-section.hidden {
+      display: none;
+    }
+
+    /* Enhanced Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .enhanced-card {
+      background: linear-gradient(135deg, #faf7e8, #ffffff);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid #d4e0c4;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #d4e0c4;
+      border-radius: 10px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3c8d5e, #e6b422);
+      border-radius: 10px;
+    }
+
+    /* Responsive - no horizontal movement */
+    @media (max-width: 1100px) {
+      .header-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+      }
+      .logo-area { justify-content: center; }
+      .nav-links { justify-content: center; }
+      .right-actions { justify-content: center; }
+    }
+
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .charts-row { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .logo-area img { 
+        height: 70px;
+      }
+      .logo-text { font-size: 1.2rem; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 16px; overflow-x: hidden; }
+      .stats-row { grid-template-columns: 1fr; }
+      .charts-row { grid-template-columns: 1fr; }
+      .chart-container { min-height: 220px; }
+      .quick-stats-bar { flex-direction: column; border-radius: 24px; align-items: stretch; gap: 12px; }
+      .quick-stat-item { justify-content: space-between; }
+      .nav-btn { padding: 8px 14px; font-size: 12px; }
+      .logo-area img { 
+        height: 65px;
+        width: auto;
+      }
+      .dashboard-title h1 { font-size: 22px; }
+      .task-meta { flex-direction: column; align-items: flex-start; }
+      body, .container, .header-container { overflow-x: hidden; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-container">
+    <a href="home.html" class="logo-area">
+      <img src="logo2.webp" alt="GrowerHub" style="background: transparent;">
+    </a>
+    <div class="nav-links">
+      <button class="nav-btn active" data-section="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</button>
+      <button class="nav-btn" data-section="tasks"><i class="fas fa-clipboard-list"></i> My Tasks</button>
+      <button class="nav-btn" data-section="crops"><i class="fas fa-seedling"></i> My Crops</button>
+      <button class="nav-btn" data-section="advisory"><i class="fas fa-leaf"></i> Advisory</button>
+    </div>
+    <div class="right-actions">
+      <a href="home.html" class="action-link back-home-link"><i class="fas fa-home"></i> Back to Home</a>
+      <a href="login.html" class="action-link back-login-link"><i class="fas fa-sign-out-alt"></i> Back to Login</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="dashboard-title">
+    <h1>🌾 Farmer / Grower Dashboard</h1>
+    <p>Manage your farm operations, track crop growth, and review daily tasks</p>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div id="dashboard-section" class="content-section">
+    <div class="welcome-section">
+      <h2>Welcome back, Farmer Harpreet Singh! 👨‍🌾</h2>
+      <p>Your farm is thriving - 3 pending tasks, 92% crop health, and excellent weather conditions this week</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-tractor"></i></div><div class="stat-content"><h3 id="statAcres">124.5</h3><p>Total Acres</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-content"><h3 id="statRevenue">₹2.86L</h3><p>Est. Revenue</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-seedling"></i></div><div class="stat-content"><h3 id="statCrops">7</h3><p>Active Crops</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-leaf"></i></div><div class="stat-content"><h3 id="statHealth">92%</h3><p>Crop Health</p></div></div>
+    </div>
+
+    <div class="quick-stats-bar">
+      <div class="quick-stat-item"><span class="quick-stat-label">Pending Tasks</span><span class="quick-stat-value" id="quickTasks">3</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">Soil Moisture</span><span class="quick-stat-value" id="quickMoisture">22%</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">Crop Health Index</span><span class="quick-stat-value" id="quickHealth">94%</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">Yield Forecast</span><span class="quick-stat-value" id="quickYield">+8%</span></div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card"><h3><i class="fas fa-chart-line"></i> Yield Trend (Last 6 Weeks)</h3><div class="chart-container"><canvas id="yieldChart"></canvas></div></div>
+      <div class="chart-card"><h3><i class="fas fa-chart-pie"></i> Crop Distribution by Area</h3><div class="chart-container"><canvas id="cropChart"></canvas></div></div>
+      <div class="chart-card"><h3><i class="fas fa-chart-bar"></i> Weekly Farm Activities</h3><div class="chart-container"><canvas id="activityChart"></canvas></div></div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div>
+        <div class="section-header"><h2>📋 My Pending Tasks</h2><a href="404.html" id="viewAllTasks">View All <i class="fas fa-arrow-right"></i></a></div>
+        <div class="task-cards">
+          <div class="task-item">
+            <div class="task-header">
+              <span class="task-name">🌾 Fertilizer Application - Wheat Field</span>
+              <span class="task-priority">High Priority</span>
+            </div>
+            <div class="task-desc">Apply organic NPK mixture to 18 acres in North Block</div>
+            <div class="task-meta">
+              <div class="task-date"><i class="far fa-calendar-alt"></i> Today, 4:00 PM</div>
+              <div class="task-status"><span class="status-badge status-today">Due Today</span></div>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-header">
+              <span class="task-name">💧 Drip Irrigation Check</span>
+              <span class="task-priority">Medium</span>
+            </div>
+            <div class="task-desc">Inspect valves and clean filters in vegetable section</div>
+            <div class="task-meta">
+              <div class="task-date"><i class="far fa-clock"></i> Tomorrow, 8:00 AM</div>
+              <div class="task-status"><span class="status-badge status-upcoming">Upcoming</span></div>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-header">
+              <span class="task-name">🐞 Pest Monitoring - Corn Field</span>
+              <span class="task-priority">High</span>
+            </div>
+            <div class="task-desc">Scout for fall armyworm in 12 acres of sweet corn</div>
+            <div class="task-meta">
+              <div class="task-date"><i class="far fa-calendar-check"></i> Today, 10:00 AM</div>
+              <div class="task-status"><span class="status-badge status-today">Due Today</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="info-card"><h3><i class="fas fa-sun"></i> Weather & Advisory</h3><div class="weather-temp">27°C / 80°F</div><div class="weather-detail">🌤️ Partly cloudy | Humidity: 68% | Wind: 11 km/h</div><div class="crop-tip"><i class="fas fa-lightbulb"></i> Expert tip: Ideal conditions for foliar spray tomorrow morning. No rainfall expected.</div><a href="404.html" class="action-btn" style="margin-top:12px;">View Full Forecast</a></div>
+        
+        <div class="info-card"><h3><i class="fas fa-clock"></i> Recent Activities</h3><div class="queue-item"><div><div class="queue-title">Irrigation completed</div><div class="queue-sub">North Field - 3 hours ago</div></div><span style="color:#e6b422;">✅</span></div><div class="queue-item"><div><div class="queue-title">Weeding completed</div><div class="queue-sub">East Block (5 acres) - Yesterday</div></div><span style="color:#e6b422;">🌿</span></div><div class="queue-item"><div><div class="queue-title">Soil test results</div><div class="queue-sub">Report ready for review</div></div><span style="color:#e6b422;">📊</span></div><a href="404.html" class="action-btn" style="margin-top:10px;">View All Activities</a></div>
+        
+        <div class="info-card"><h3><i class="fas fa-bolt"></i> Quick Actions</h3><div class="action-buttons"><a href="404.html" class="action-btn" id="logActivityBtn"><i class="fas fa-plus-circle"></i> Log Activity</a><a href="404.html" class="action-btn"><i class="fas fa-truck"></i> Order Supplies</a><a href="404.html" class="action-btn"><i class="fas fa-chart-line"></i> Yield Estimator</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Tasks Section -->
+  <div id="tasks-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>📋 My Farm Tasks</h1><p>Manage your daily farming activities and schedules</p></div>
+    <div class="task-cards">
+      <div class="task-item"><div class="task-header"><span class="task-name">🚜 Land Preparation - Rice Field</span><span class="task-priority">Scheduled</span></div><div class="task-desc">Plow and level 12 acres for rice transplantation</div><div class="task-meta"><div class="task-date">Apr 5, 2025</div><div class="task-status"><span class="status-badge status-upcoming">Upcoming</span></div></div></div>
+      <div class="task-item"><div class="task-header"><span class="task-name">🌱 Seed Treatment - Organic Wheat</span><span class="task-priority">High</span></div><div class="task-desc">Apply bio-fungicide treatment before sowing</div><div class="task-meta"><div class="task-date">Apr 7, 2025</div><div class="task-status"><span class="status-badge status-upcoming">Plan</span></div></div></div>
+      <div class="task-item"><div class="task-header"><span class="task-name">💧 Fertigation Scheduling</span><span class="task-priority">Medium</span></div><div class="task-desc">Set up drip timers for vegetable patch</div><div class="task-meta"><div class="task-date">Tomorrow</div><div class="task-status"><span class="status-badge status-today">Pending</span></div></div></div>
+      <div class="task-item"><div class="task-header"><span class="task-name">🌾 Harvest Preparation - Wheat</span><span class="task-priority">Medium</span></div><div class="task-desc">Check grain moisture levels and arrange storage</div><div class="task-meta"><div class="task-date">Apr 10, 2025</div><div class="task-status"><span class="status-badge status-upcoming">Upcoming</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- My Crops Section -->
+  <div id="crops-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>🌾 My Crop Portfolio</h1><p>Monitor growth stages, health metrics, and harvest timeline</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>🌾 Wheat (HD-3086)</h3><p>Area: 52 acres | Stage: Flowering</p><div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div><p>Health Score: 91% | Est. Harvest: Mid May</p><a href="404.html" class="action-btn" style="margin-top:12px;">View Details</a></div>
+      <div class="enhanced-card"><h3>🌽 Sweet Corn</h3><p>Area: 28 acres | Stage: Vegetative</p><div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div><p>Pest Risk: Low | Irrigation needed in 2 days</p><a href="404.html" class="action-btn" style="margin-top:12px;">Schedule Water</a></div>
+      <div class="enhanced-card"><h3>🍅 Tomato (Polyhouse)</h3><p>Area: 6 acres | Stage: Fruiting</p><div class="progress-bar"><div class="progress-fill" style="width:82%"></div></div><p>Yield Forecast: 22 tons/acre</p><a href="404.html" class="action-btn" style="margin-top:12px;">Harvest Prep</a></div>
+      <div class="enhanced-card"><h3>🌿 Organic Pulses</h3><p>Area: 14 acres | Stage: Pod Formation</p><div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div><p>Fertilizer Schedule: Next week</p><a href="404.html" class="action-btn" style="margin-top:12px;">Set Reminder</a></div>
+    </div>
+  </div>
+
+  <!-- Advisory Section -->
+  <div id="advisory-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>🌿 Agronomy Advisory</h1><p>Expert recommendations for better yield and soil health</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>🌾 Wheat Disease Alert</h3><p>Yellow rust risk low in your region. Preventive spray recommended if humidity rises.</p><div class="progress-bar"><div class="progress-fill" style="width:28%"></div></div><a href="404.html" class="action-btn" style="margin-top:12px;">Get Prescription</a></div>
+      <div class="enhanced-card"><h3>💧 Soil Moisture Report</h3><p>Current level: 22% (Ideal for wheat). Next irrigation recommended in 3 days.</p><div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div><a href="404.html" class="action-btn" style="margin-top:12px;">Schedule Irrigation</a></div>
+      <div class="enhanced-card"><h3>📈 Market Prices Nearby</h3><p>Wheat: ₹2,520/quintal | Corn: ₹2,190/q | Tomatoes: ₹28/kg</p><p>Trend: Upward ⬆️</p><a href="404.html" class="action-btn" style="margin-top:12px;">Check Rates</a></div>
+      <div class="enhanced-card"><h3>🌱 Cover Crop Suggestion</h3><p>Plant cowpea after wheat harvest to boost soil nitrogen naturally.</p><a href="404.html" class="action-btn" style="margin-top:12px;">Learn More</a></div>
+    </div>
+  </div>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // --- Charts with distinct colors (no same colors) ---
+    const yieldCtx = document.getElementById('yieldChart').getContext('2d');
+    let yieldChart = new Chart(yieldCtx, { 
+      type: 'line', 
+      data: { labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'], 
+        datasets: [{ label: 'Yield (kg/acre)', data: [315, 338, 360, 385, 412, 438], borderColor: '#2b7a4b', backgroundColor: 'rgba(43,122,75,0.1)', tension: 0.4, fill: true, borderWidth: 3, pointBackgroundColor: '#e6b422' }] }, 
+      options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#d4e0c4' } }, x: { grid: { display: false } } } } 
+    });
+    
+    const cropCtx = document.getElementById('cropChart').getContext('2d');
+    let cropChart = new Chart(cropCtx, { type: 'pie', data: { labels: ['Wheat', 'Corn', 'Tomato', 'Pulses'], datasets: [{ data: [52, 28, 6, 14], backgroundColor: ['#3c8d5e', '#e6b422', '#d96c2b', '#4f9da6'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } } });
+    
+    const activityCtx = document.getElementById('activityChart').getContext('2d');
+    let activityChart = new Chart(activityCtx, { type: 'bar', data: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], datasets: [{ label: 'Tasks Completed', data: [2, 3, 1, 4, 3, 2, 1], backgroundColor: '#cc9c33', borderRadius: 10, barPercentage: 0.7 }] }, options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#d4e0c4' } }, x: { grid: { display: false } } } } });
+
+    // Resize handling
+    window.addEventListener('resize', function() {
+      yieldChart.resize();
+      cropChart.resize();
+      activityChart.resize();
+    });
+
+    // Continuous updates with distinct color variations (charts change dynamically)
+    function updateStats() {
+      // Yield trend updates with slight variation
+      let newYieldData = [312, 340, 365, 390, 418, 442].map(v => v + Math.floor(Math.random() * 12) - 5);
+      yieldChart.data.datasets[0].data = newYieldData;
+      yieldChart.update();
+      
+      // Crop distribution updates: keep distinct colors but vary percentages
+      let newCropData = [48 + Math.floor(Math.random() * 8), 25 + Math.floor(Math.random() * 6), 7 + Math.floor(Math.random() * 3), 12 + Math.floor(Math.random() * 5)];
+      cropChart.data.datasets[0].data = newCropData;
+      cropChart.update();
+      
+      // Activity bar updates
+      let newActivity = [1, 2, 2, 3, 4, 2, 1].map(v => v + Math.floor(Math.random() * 3) - 1);
+      activityChart.data.datasets[0].data = newActivity;
+      activityChart.update();
+      
+      // Dynamic stat updates
+      document.getElementById('statAcres').textContent = (Math.random() * 12 + 118).toFixed(1);
+      document.getElementById('statRevenue').textContent = '₹' + (Math.random() * 0.9 + 2.4).toFixed(2) + 'L';
+      document.getElementById('statCrops').textContent = Math.floor(Math.random() * 5) + 5;
+      document.getElementById('statHealth').textContent = Math.floor(Math.random() * 12 + 86) + '%';
+      document.getElementById('quickTasks').textContent = Math.floor(Math.random() * 5) + 2;
+      document.getElementById('quickMoisture').textContent = Math.floor(Math.random() * 14 + 18) + '%';
+      document.getElementById('quickHealth').textContent = Math.floor(Math.random() * 10 + 88) + '%';
+      document.getElementById('quickYield').textContent = '+' + Math.floor(Math.random() * 9 + 4) + '%';
+    }
+    setInterval(updateStats, 5000);
+
+    // Navigation logic - buttons switch sections (no redirect)
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const sections = {
+      dashboard: document.getElementById('dashboard-section'),
+      tasks: document.getElementById('tasks-section'),
+      crops: document.getElementById('crops-section'),
+      advisory: document.getElementById('advisory-section')
+    };
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        navBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const section = this.getAttribute('data-section');
+        Object.values(sections).forEach(s => { if (s) s.classList.add('hidden'); });
+        if (sections[section]) sections[section].classList.remove('hidden');
+      });
+    });
+
+    // Note: All buttons and links now use href="404.html" for redirection
+    // No additional event listeners needed for redirects as anchor tags handle it naturally
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>GrowerHub | Agronomist Advisor - Smart Agricultural Advisory</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Outfit', sans-serif;
+      background: linear-gradient(135deg, #eef3e6 0%, #dce8cd 100%);
+      color: #1e3a2f;
+      overflow-x: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Header Navbar - LIGHT GREEN COLOR */
+    .header {
+      background: #c8e6b5;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Logo Section - NO background color */
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-area img {
+      height: 85px;
+      width: auto;
+      background: transparent;
+      padding: 0;
+      border-radius: 0px;
+      transition: all 0.3s ease;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e3a2f;
+    }
+
+    .logo-text span {
+      color: #b87c1a;
+    }
+
+    /* Navigation Buttons - white & yellow styling */
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      background: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2c5e3f;
+      cursor: pointer;
+      border-radius: 40px;
+      transition: all 0.3s;
+      font-family: inherit;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .nav-btn i {
+      margin-right: 8px;
+      color: #e6b422;
+    }
+
+    .nav-btn:hover {
+      background: #ffecb3;
+      color: #1e3a2f;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: #e6b422;
+      color: #1e3a2f;
+      box-shadow: 0 4px 12px rgba(230, 180, 34, 0.4);
+    }
+
+    .nav-btn.active i {
+      color: #1e3a2f;
+    }
+
+    /* Right Actions - Anchor tags */
+    .right-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-shrink: 0;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .back-home-link {
+      background: #ffffff;
+      border: 1px solid #d4e0c4;
+      color: #2c5e3f;
+    }
+
+    .back-home-link:hover {
+      background: #e6b422;
+      color: #1e3a2f;
+      border-color: #e6b422;
+      transform: translateY(-2px);
+    }
+
+    .back-login-link {
+      background: #e6b422;
+      color: #1e3a2f;
+      border: 1px solid #e6b422;
+    }
+
+    .back-login-link:hover {
+      background: #ffd966;
+      border-color: #ffd966;
+      transform: translateY(-2px);
+      color: #1e3a2f;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    .dashboard-title {
+      margin-bottom: 24px;
+      border-left: 5px solid #e6b422;
+      padding-left: 20px;
+    }
+
+    .dashboard-title h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1e3a2f;
+    }
+
+    .dashboard-title p {
+      color: #5a7c68;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Welcome Section */
+    .welcome-section {
+      background: linear-gradient(135deg, #e6b42210, #3c8d5e10);
+      border-radius: 24px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(230, 180, 34, 0.2);
+    }
+
+    .welcome-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1e3a2f;
+    }
+
+    .welcome-section p {
+      color: #5a7c68;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Stats Cards */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border: 1px solid rgba(60, 141, 94, 0.15);
+      transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(60, 141, 94, 0.15);
+      border-color: #e6b422;
+    }
+
+    .stat-icon {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, #3c8d5e20, #e6b42220);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #3c8d5e;
+    }
+
+    .stat-content h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #e6b422;
+    }
+
+    .stat-content p {
+      color: #5a7c68;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Quick Stats Bar */
+    .quick-stats-bar {
+      background: white;
+      border-radius: 60px;
+      padding: 16px 28px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #d4e0c4;
+    }
+
+    .quick-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quick-stat-label {
+      color: #5a7c68;
+      font-size: 0.85rem;
+    }
+
+    .quick-stat-value {
+      font-weight: 700;
+      background: linear-gradient(135deg, #3c8d5e10, #e6b42210);
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #3c8d5e;
+    }
+
+    /* Charts Row */
+    .charts-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .chart-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid #d4e0c4;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      width: 100%;
+    }
+
+    .chart-card h3 {
+      font-size: 1rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #1e3a2f;
+    }
+
+    .chart-card h3 i {
+      color: #e6b422;
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: auto;
+      min-height: 200px;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto !important;
+      width: 100% !important;
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e3a2f;
+    }
+
+    .section-header a {
+      color: #e6b422;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .section-header a:hover {
+      color: #b87c1a;
+      transform: translateX(3px);
+    }
+
+    /* Advisory Cards */
+    .advisory-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .advisory-item {
+      background: white;
+      border-radius: 20px;
+      padding: 16px 20px;
+      border: 1px solid #d4e0c4;
+      transition: all 0.2s;
+    }
+
+    .advisory-item:hover {
+      border-color: #e6b422;
+      box-shadow: 0 4px 12px rgba(230, 180, 34, 0.1);
+    }
+
+    .advisory-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .advisory-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e3a2f;
+    }
+
+    .advisory-type {
+      background: #e6b42210;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: #e6b422;
+      font-weight: 600;
+    }
+
+    .advisory-desc {
+      font-size: 0.85rem;
+      color: #5a7c68;
+      margin-bottom: 12px;
+    }
+
+    .advisory-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .advisory-date {
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: #5a7c68;
+      background: #f0f5ea;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* Right Column Cards */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid #d4e0c4;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1e3a2f;
+    }
+
+    .weather-temp {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #e6b422;
+    }
+
+    .weather-detail {
+      font-size: 0.85rem;
+      color: #5a7c68;
+      margin-top: 5px;
+    }
+
+    .crop-tip {
+      background: #fef7e0;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+    }
+
+    .queue-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #d4e0c4;
+    }
+
+    .queue-item:last-child {
+      border-bottom: none;
+    }
+
+    .queue-title {
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .queue-sub {
+      font-size: 0.7rem;
+      color: #5a7c68;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      background: #f0f5e8;
+      border: 1px solid #d4e0c4;
+      padding: 10px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      color: #1e3a2f;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn i {
+      color: #e6b422;
+    }
+
+    .action-btn:hover {
+      background: #e6b422;
+      color: #1e3a2f;
+      border-color: #e6b422;
+      transform: translateY(-2px);
+    }
+
+    /* Content Sections */
+    .content-section {
+      display: block;
+    }
+
+    .content-section.hidden {
+      display: none;
+    }
+
+    /* Enhanced Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .enhanced-card {
+      background: linear-gradient(135deg, #faf7e8, #ffffff);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid #d4e0c4;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #d4e0c4;
+      border-radius: 10px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3c8d5e, #e6b422);
+      border-radius: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .header-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+      }
+      .logo-area { justify-content: center; }
+      .nav-links { justify-content: center; }
+      .right-actions { justify-content: center; }
+    }
+
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .charts-row { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .logo-area img { height: 70px; }
+      .logo-text { font-size: 1.2rem; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 16px; overflow-x: hidden; }
+      .stats-row { grid-template-columns: 1fr; }
+      .charts-row { grid-template-columns: 1fr; }
+      .chart-container { min-height: 220px; }
+      .quick-stats-bar { flex-direction: column; border-radius: 24px; align-items: stretch; gap: 12px; }
+      .quick-stat-item { justify-content: space-between; }
+      .nav-btn { padding: 8px 14px; font-size: 12px; }
+      .logo-area img { height: 65px; }
+      .dashboard-title h1 { font-size: 22px; }
+      body, .container, .header-container { overflow-x: hidden; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-container">
+    <a href="home.html" class="logo-area">
+      <img src="logo2.webp" alt="GrowerHub" style="background: transparent;">
+    </a>
+    <div class="nav-links">
+      <button class="nav-btn active" data-section="dashboard"><i class="fas fa-chart-pie"></i> Advisory Dashboard</button>
+      <button class="nav-btn" data-section="recommendations"><i class="fas fa-leaf"></i> Recommendations</button>
+      <button class="nav-btn" data-section="farmers"><i class="fas fa-users"></i> Farmers List</button>
+      <button class="nav-btn" data-section="reports"><i class="fas fa-file-alt"></i> Reports</button>
+    </div>
+    <div class="right-actions">
+      <a href="home.html" class="action-link back-home-link"><i class="fas fa-home"></i> Back to Home</a>
+      <a href="login.html" class="action-link back-login-link"><i class="fas fa-sign-out-alt"></i> Back to Login</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="dashboard-title">
+    <h1>🌿 Agronomist / Advisor Dashboard</h1>
+    <p>Expert agricultural guidance, crop health monitoring, and farmer advisory services</p>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div id="dashboard-section" class="content-section">
+    <div class="welcome-section">
+      <h2>Welcome back, Dr. Priya Sharma! 👩‍🌾</h2>
+      <p>You are advising 147 farmers across 3 districts | 12 pending recommendations | 8 new crop health alerts</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-hand-holding-heart"></i></div><div class="stat-content"><h3 id="statFarmers">147</h3><p>Farmers Advised</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div><div class="stat-content"><h3 id="statDistricts">3</h3><p>Active Districts</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-content"><h3 id="statAdvisories">89</h3><p>Advisories Sent</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-content"><h3 id="statSuccess">94%</h3><p>Success Rate</p></div></div>
+    </div>
+
+    <div class="quick-stats-bar">
+      <div class="quick-stat-item"><span class="quick-stat-label">Pending Reviews</span><span class="quick-stat-value" id="quickReviews">12</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">Crop Alerts</span><span class="quick-stat-value" id="quickAlerts">8</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">Soil Reports</span><span class="quick-stat-value" id="quickSoil">24</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">Adoption Rate</span><span class="quick-stat-value" id="quickAdoption">87%</span></div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card"><h3><i class="fas fa-chart-line"></i> Crop Health Trends</h3><div class="chart-container"><canvas id="healthChart"></canvas></div></div>
+      <div class="chart-card"><h3><i class="fas fa-chart-pie"></i> Advisory Distribution</h3><div class="chart-container"><canvas id="advisoryChart"></canvas></div></div>
+      <div class="chart-card"><h3><i class="fas fa-chart-bar"></i> Weekly Farmer Engagement</h3><div class="chart-container"><canvas id="engagementChart"></canvas></div></div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div>
+        <div class="section-header"><h2>📋 Pending Recommendations</h2><a href="404.html">View All <i class="fas fa-arrow-right"></i></a></div>
+        <div class="advisory-cards">
+          <div class="advisory-item">
+            <div class="advisory-header">
+              <span class="advisory-title">🌾 Wheat Rust Alert - District A</span>
+              <span class="advisory-type">Critical</span>
+            </div>
+            <div class="advisory-desc">Immediate fungicide recommendation for 23 farmers in North Block. Yellow rust detected.</div>
+            <div class="advisory-meta">
+              <div class="advisory-date"><i class="far fa-calendar-alt"></i> Due Today</div>
+              <a href="404.html" class="action-btn" style="padding: 4px 12px;">Send Advice</a>
+            </div>
+          </div>
+          <div class="advisory-item">
+            <div class="advisory-header">
+              <span class="advisory-title">💧 Irrigation Schedule - Corn Fields</span>
+              <span class="advisory-type">Medium</span>
+            </div>
+            <div class="task-desc">Optimize drip irrigation timing for 45 acres of sweet corn based on soil moisture data.</div>
+            <div class="advisory-meta">
+              <div class="advisory-date"><i class="far fa-clock"></i> Tomorrow</div>
+              <a href="404.html" class="action-btn" style="padding: 4px 12px;">Schedule</a>
+            </div>
+          </div>
+          <div class="advisory-item">
+            <div class="advisory-header">
+              <span class="advisory-title">🌱 Organic Fertilizer Recommendation</span>
+              <span class="advisory-type">High</span>
+            </div>
+            <div class="task-desc">Soil test results indicate nitrogen deficiency in 12 farms. Recommend vermicompost.</div>
+            <div class="advisory-meta">
+              <div class="advisory-date"><i class="far fa-calendar-check"></i> Today</div>
+              <a href="404.html" class="action-btn" style="padding: 4px 12px;">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="info-card"><h3><i class="fas fa-cloud-sun-rain"></i> Weather Advisory</h3><div class="weather-temp">29°C / 84°F</div><div class="weather-detail">🌧️ 40% chance rain | Humidity: 72% | Wind: 14 km/h</div><div class="crop-tip"><i class="fas fa-lightbulb"></i> Advisory: Postpone foliar spray for 2 days due to expected rainfall. Good time for soil sampling.</div><a href="404.html" class="action-btn" style="margin-top:12px;">Detailed Forecast</a></div>
+        
+        <div class="info-card"><h3><i class="fas fa-tasks"></i> Recent Activities</h3><div class="queue-item"><div><div class="queue-title">Advisory sent to 12 farmers</div><div class="queue-sub">Wheat disease management - 2 hours ago</div></div><span style="color:#e6b422;">✅</span></div><div class="queue-item"><div><div class="queue-title">Soil report analyzed</div><div class="queue-sub">East Zone - 5 farms completed</div></div><span style="color:#e6b422;">📊</span></div><div class="queue-item"><div><div class="queue-title">Crop health webinar</div><div class="queue-sub">Scheduled for tomorrow</div></div><span style="color:#e6b422;">🎥</span></div><a href="404.html" class="action-btn" style="margin-top:10px;">View All</a></div>
+        
+        <div class="info-card"><h3><i class="fas fa-bolt"></i> Quick Actions</h3><div class="action-buttons"><a href="404.html" class="action-btn"><i class="fas fa-plus-circle"></i> New Advisory</a><a href="404.html" class="action-btn"><i class="fas fa-file-upload"></i> Upload Report</a><a href="404.html" class="action-btn"><i class="fas fa-chart-line"></i> Analytics</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommendations Section -->
+  <div id="recommendations-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>📋 Crop Recommendations</h1><p>Personalized agronomic advice for farmers based on crop stage and soil conditions</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>🌾 Wheat - Nutrient Management</h3><p>Apply urea at 45 kg/acre during tillering stage. Micronutrient spray recommended.</p><div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div><p>Adoption Rate: 75% | 32 farmers applied</p><a href="404.html" class="action-btn" style="margin-top:12px;">Share Advice</a></div>
+      <div class="enhanced-card"><h3>🌽 Corn - Pest Control</h3><p>Fall armyworm detected in 3 fields. Recommend Spinosad application at early stage.</p><div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div><p>Urgency: High | Monitor weekly</p><a href="404.html" class="action-btn" style="margin-top:12px;">Send Alert</a></div>
+      <div class="enhanced-card"><h3>🍅 Tomato - Disease Prevention</h3><p>Early blight risk increasing. Copper-based fungicide every 10 days.</p><div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div><p>Last spray: 5 days ago</p><a href="404.html" class="action-btn" style="margin-top:12px;">Schedule Reminder</a></div>
+      <div class="enhanced-card"><h3>🌿 Pulses - Soil Health</h3><p>Rhizobium inoculation recommended for nitrogen fixation. Organic matter content low.</p><div class="progress-bar"><div class="progress-fill" style="width:35%"></div></div><p>12 farmers pending</p><a href="404.html" class="action-btn" style="margin-top:12px;">Create Plan</a></div>
+    </div>
+  </div>
+
+  <!-- Farmers List Section -->
+  <div id="farmers-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>👨‍🌾 Farmers Under Advisory</h1><p>Manage and monitor farmer profiles, crop data, and advisory history</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3><i class="fas fa-user-check"></i> Harpreet Singh</h3><p>Crops: Wheat, Corn | Area: 52 acres | Last Advisory: Mar 28</p><div class="progress-bar"><div class="progress-fill" style="width:92%"></div></div><p>Adherence Score: 92%</p><a href="404.html" class="action-btn" style="margin-top:12px;">View Details</a></div>
+      <div class="enhanced-card"><h3><i class="fas fa-user-check"></i> Gurdeep Kaur</h3><p>Crops: Tomato, Pulses | Area: 28 acres | Last Advisory: Mar 25</p><div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div><p>Adherence Score: 88%</p><a href="404.html" class="action-btn" style="margin-top:12px;">View Details</a></div>
+      <div class="enhanced-card"><h3><i class="fas fa-user-check"></i> Balwinder Singh</h3><p>Crops: Wheat, Mustard | Area: 35 acres | Last Advisory: Mar 30</p><div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div><p>Adherence Score: 95%</p><a href="404.html" class="action-btn" style="margin-top:12px;">View Details</a></div>
+      <div class="enhanced-card"><h3><i class="fas fa-user-plus"></i> New Farmers</h3><p>8 new farmers registered this week | Pending onboarding</p><div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div><p>Complete profiles</p><a href="404.html" class="action-btn" style="margin-top:12px;">Onboard Now</a></div>
+    </div>
+  </div>
+
+  <!-- Reports Section -->
+  <div id="reports-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>📊 Advisory Reports & Analytics</h1><p>Track impact metrics, crop health trends, and recommendation effectiveness</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>📈 Monthly Impact Report</h3><p>Adoption Rate: 87% | Yield Improvement: +12% | 147 farmers reached</p><div class="progress-bar"><div class="progress-fill" style="width:87%"></div></div><a href="404.html" class="action-btn" style="margin-top:12px;">Download Report</a></div>
+      <div class="enhanced-card"><h3>🌾 Crop Health Summary</h3><p>Wheat: 92% healthy | Corn: 85% | Tomato: 78% (blight risk)</p><div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div><a href="404.html" class="action-btn" style="margin-top:12px;">View Details</a></div>
+      <div class="enhanced-card"><h3>📅 Advisory Calendar</h3><p>12 pending | 45 completed this month | Next: Pest management webinar</p><div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div><a href="404.html" class="action-btn" style="margin-top:12px;">View Schedule</a></div>
+      <div class="enhanced-card"><h3>🏆 Success Stories</h3><p>34 farmers reported 15-20% yield increase after following recommendations</p><div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div><a href="404.html" class="action-btn" style="margin-top:12px;">Read Stories</a></div>
+    </div>
+  </div>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Charts with distinct colors
+    const healthCtx = document.getElementById('healthChart').getContext('2d');
+    let healthChart = new Chart(healthCtx, { 
+      type: 'line', 
+      data: { labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'], 
+        datasets: [{ label: 'Crop Health Index (%)', data: [88, 89, 91, 90, 93, 94], borderColor: '#2b7a4b', backgroundColor: 'rgba(43,122,75,0.1)', tension: 0.4, fill: true, borderWidth: 3, pointBackgroundColor: '#e6b422' }] }, 
+      options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, grid: { color: '#d4e0c4' } }, x: { grid: { display: false } } } } 
+    });
+    
+    const advisoryCtx = document.getElementById('advisoryChart').getContext('2d');
+    let advisoryChart = new Chart(advisoryCtx, { type: 'pie', data: { labels: ['Pest Control', 'Nutrient Mgmt', 'Irrigation', 'Soil Health'], datasets: [{ data: [38, 32, 18, 12], backgroundColor: ['#3c8d5e', '#e6b422', '#d96c2b', '#4f9da6'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } } });
+    
+    const engagementCtx = document.getElementById('engagementChart').getContext('2d');
+    let engagementChart = new Chart(engagementCtx, { type: 'bar', data: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], datasets: [{ label: 'Farmer Interactions', data: [45, 52, 48, 61, 67, 42, 38], backgroundColor: '#cc9c33', borderRadius: 10, barPercentage: 0.7 }] }, options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#d4e0c4' } }, x: { grid: { display: false } } } } });
+
+    window.addEventListener('resize', function() {
+      healthChart.resize();
+      advisoryChart.resize();
+      engagementChart.resize();
+    });
+
+    // Continuous updates
+    function updateStats() {
+      let newHealthData = [86, 88, 90, 89, 92, 94].map(v => v + Math.floor(Math.random() * 5) - 2);
+      healthChart.data.datasets[0].data = newHealthData;
+      healthChart.update();
+      
+      let newAdvisoryData = [35 + Math.floor(Math.random() * 8), 30 + Math.floor(Math.random() * 6), 16 + Math.floor(Math.random() * 5), 10 + Math.floor(Math.random() * 5)];
+      advisoryChart.data.datasets[0].data = newAdvisoryData;
+      advisoryChart.update();
+      
+      let newEngagement = [42, 50, 45, 58, 64, 40, 35].map(v => v + Math.floor(Math.random() * 8) - 4);
+      engagementChart.data.datasets[0].data = newEngagement;
+      engagementChart.update();
+      
+      document.getElementById('statFarmers').textContent = Math.floor(Math.random() * 20 + 135);
+      document.getElementById('statDistricts').textContent = Math.floor(Math.random() * 3) + 2;
+      document.getElementById('statAdvisories').textContent = Math.floor(Math.random() * 20 + 78);
+      document.getElementById('statSuccess').textContent = Math.floor(Math.random() * 10 + 88) + '%';
+      document.getElementById('quickReviews').textContent = Math.floor(Math.random() * 10 + 8);
+      document.getElementById('quickAlerts').textContent = Math.floor(Math.random() * 6 + 5);
+      document.getElementById('quickSoil').textContent = Math.floor(Math.random() * 15 + 18);
+      document.getElementById('quickAdoption').textContent = Math.floor(Math.random() * 12 + 82) + '%';
+    }
+    setInterval(updateStats, 5000);
+
+    // Navigation
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const sections = {
+      dashboard: document.getElementById('dashboard-section'),
+      recommendations: document.getElementById('recommendations-section'),
+      farmers: document.getElementById('farmers-section'),
+      reports: document.getElementById('reports-section')
+    };
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        navBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const section = this.getAttribute('data-section');
+        Object.values(sections).forEach(s => { if (s) s.classList.add('hidden'); });
+        if (sections[section]) sections[section].classList.remove('hidden');
+      });
+    });
+  });
+</script>
+</body>
+</html>

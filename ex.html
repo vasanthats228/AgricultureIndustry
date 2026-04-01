@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Crop Insights-Agriculture Industry</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Outfit', sans-serif;
+            background: #f0f5e8;
+            overflow-x: hidden;
+            width: 100%;
+            padding-top: 0 !important;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        section {
+            margin: 100px 0;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Section Headers */
+        .section-header-unique {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header-unique h2 {
+            font-size: clamp(32px, 5vw, 44px);
+            font-weight: 700;
+            color: #1e3a2f;
+            position: relative;
+            display: inline-block;
+        }
+        .section-header-unique .accent {
+            color: #e6b422;
+        }
+        .section-header-unique .subtitle {
+            font-size: 16px;
+            color: #5a7c68;
+            margin-top: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Animation Classes */
+        [data-aos="reveal-left"] {
+            transform: translateX(-60px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        [data-aos="reveal-right"] {
+            transform: translateX(60px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        [data-aos="reveal-up"] {
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        [data-aos="reveal-scale"] {
+            transform: scale(0.8);
+            opacity: 0;
+            transition: all 0.7s ease;
+        }
+        [data-aos="reveal-rotate"] {
+            transform: rotateY(90deg);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        [data-aos].aos-animate {
+            transform: translate(0) scale(1) rotateY(0);
+            opacity: 1;
+        }
+
+        /* Buttons with hover effects */
+        .btn-primary, .btn-outline, .btn-smart {
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: #3c8d5e;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #e6b422;
+            color: #1e3a2f;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(230, 180, 34, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #3c8d5e;
+            color: #3c8d5e;
+        }
+        .btn-outline:hover {
+            background: #3c8d5e;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(60, 141, 94, 0.2);
+        }
+        .btn-smart {
+            background: linear-gradient(135deg, #3c8d5e, #e6b422);
+            color: white;
+        }
+        .btn-smart:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(60, 141, 94, 0.3);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #3c8d5e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            border: 2px solid #e6b422;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: #e6b422;
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* SECTION 1: HERO - Responsive */
+        .hero-circle {
+            min-height: 85vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 40px;
+            overflow: hidden;
+            margin-top: 150px;
+        }
+        .hero-circle-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .hero-circle .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(30,58,47,0.4), rgba(30,58,47,0.85));
+            z-index: 1;
+        }
+        .hero-circle-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+            padding: 30px 20px;
+            width: 100%;
+        }
+        .hero-circle-content h1 {
+            font-size: clamp(32px, 6vw, 58px);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .hero-circle-content h1 span { color: #e6b422; }
+        .hero-circle-content p {
+            color: rgba(255,255,255,0.9);
+            font-size: clamp(14px, 4vw, 18px);
+            margin-bottom: 30px;
+        }
+
+        /* SECTION 2: Bubble Cards - Responsive */
+        .bubble-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .bubble-card {
+            background: white;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        .bubble-card:hover {
+            transform: scale(1.08) translateY(-10px);
+            background: #e6b422;
+            box-shadow: 0 25px 40px rgba(230, 180, 34, 0.3);
+        }
+        .bubble-card i {
+            font-size: 42px;
+            color: #3c8d5e;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        .bubble-card:hover i { color: #1e3a2f; transform: scale(1.1); }
+        .bubble-card .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1e3a2f;
+        }
+
+        /* SECTION 3: Zigzag Timeline - Responsive */
+        .zigzag-container { display: flex; flex-direction: column; gap: 30px; }
+        .zigzag-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+        .zigzag-item:nth-child(even) { flex-direction: row-reverse; }
+        .zigzag-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+        .zigzag-icon {
+            width: 80px;
+            height: 80px;
+            background: #e6b422;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: #1e3a2f;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+        .zigzag-item:hover .zigzag-icon {
+            transform: rotate(10deg) scale(1.05);
+            background: #3c8d5e;
+            color: white;
+        }
+        .zigzag-content { flex: 1; }
+        .zigzag-content h3 { font-size: 22px; margin-bottom: 10px; color: #1e3a2f; }
+
+        /* SECTION 4: Tilt Cards - Responsive Grid */
+        .tilt-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .tilt-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .tilt-card:hover {
+            transform: translateY(-10px) rotateX(3deg);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.15);
+        }
+        .tilt-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .tilt-card:hover img { transform: scale(1.05); }
+        .tilt-card .content { padding: 25px; }
+
+        /* SECTION 5: Radial Progress - Responsive */
+        .radial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+        .radial-item {
+            background: white;
+            padding: 25px;
+            border-radius: 40px;
+            transition: all 0.3s;
+        }
+        .radial-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+        .progress-ring { width: 120px; height: 120px; margin: 0 auto 20px; position: relative; }
+        .progress-ring svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+        .progress-ring circle { fill: none; stroke: #e0e8d8; stroke-width: 8; }
+        .progress-ring .progress { stroke: #3c8d5e; stroke-dasharray: 314; stroke-dashoffset: 314; transition: stroke-dashoffset 1s ease; }
+        .radial-item:hover .progress { stroke: #e6b422; }
+        .ring-value { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 24px; font-weight: 800; color: #1e3a2f; }
+
+        /* SECTION 6: Diagonal Split - Responsive */
+        .diagonal-split {
+            background: linear-gradient(145deg, #1e3a2f, #3c8d5e);
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .diagonal-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 50px;
+        }
+        .counter-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+        }
+        .counter-box:hover {
+            background: rgba(230,180,34,0.2);
+            transform: translateY(-5px);
+        }
+        .counter-number { font-size: 48px; font-weight: 800; color: #e6b422; }
+        .diagonal-video video { width: 100%; border-radius: 30px; }
+
+        /* SECTION 7: Accordion - Responsive */
+        .accordion-container { max-width: 800px; margin: 0 auto; }
+        .accordion-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .accordion-item:hover { transform: translateX(5px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .accordion-header {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+        .accordion-header:hover { background: #f0f5e8; }
+        .accordion-header i { transition: transform 0.3s; }
+        .accordion-content { padding: 0 25px 20px; display: none; border-top: 1px solid #e0e8d8; line-height: 1.6; color: #5a7c68; }
+
+        /* SECTION 8: Horizontal Scroll Gallery - Responsive */
+        .scroll-gallery {
+            overflow-x: auto;
+            display: flex;
+            gap: 20px;
+            padding: 20px 5px;
+            scrollbar-width: thin;
+            cursor: grab;
+        }
+        .scroll-gallery:active { cursor: grabbing; }
+        .scroll-gallery::-webkit-scrollbar { height: 6px; }
+        .scroll-gallery::-webkit-scrollbar-track { background: #e0e8d8; border-radius: 10px; }
+        .scroll-gallery::-webkit-scrollbar-thumb { background: #3c8d5e; border-radius: 10px; }
+        .gallery-card {
+            min-width: 280px;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .gallery-card:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.15);
+        }
+        .gallery-card img { width: 100%; height: 180px; object-fit: cover; }
+        .gallery-card .content { padding: 20px; }
+
+        /* SECTION 9: Comparison Table - FULLY RESPONSIVE */
+        .compare-table {
+            background: white;
+            border-radius: 30px;
+            overflow-x: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+        .compare-table table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+        .compare-table th, .compare-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e0e8d8;
+        }
+        .compare-table th {
+            background: #1e3a2f;
+            color: white;
+            font-weight: 600;
+        }
+        .compare-table tr {
+            transition: all 0.3s;
+        }
+        .compare-table tr:hover td {
+            background: #f0f5e8;
+            transform: scale(1.01);
+        }
+        .compare-table td:first-child, .compare-table th:first-child {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        /* SECTION 10: Magnetic CTA - Responsive */
+        .magnetic-cta {
+            background: url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=1600') center/cover;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .magnetic-cta .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3a2f, rgba(30,58,47,0.7));
+        }
+        .magnetic-content {
+            position: relative;
+            z-index: 2;
+            padding: 60px 30px;
+            text-align: center;
+            color: white;
+        }
+        .magnetic-content h2 { font-size: clamp(28px, 5vw, 48px); margin-bottom: 20px; }
+        .magnetic-btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: #e6b422;
+            color: #1e3a2f;
+            border-radius: 60px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .magnetic-btn:hover {
+            transform: scale(1.05);
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .diagonal-inner { grid-template-columns: 1fr; padding: 30px; }
+            .zigzag-item, .zigzag-item:nth-child(even) { flex-direction: column; text-align: center; }
+            .bubble-card { width: 150px; height: 150px; }
+            .bubble-card i { font-size: 32px; }
+            .bubble-card .number { font-size: 28px; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            section { margin: 60px 0; }
+            .hero-circle { min-height: 70vh; border-radius: 30px; }
+            .hero-circle-content { padding: 20px; }
+            .zigzag-item { padding: 20px; }
+            .zigzag-icon { width: 60px; height: 60px; font-size: 28px; border-radius: 20px; }
+            .zigzag-content h3 { font-size: 18px; }
+            .diagonal-inner { padding: 25px; }
+            .counter-number { font-size: 36px; }
+            .magnetic-content { padding: 40px 20px; }
+            .compare-table th, .compare-table td { padding: 10px 8px; font-size: 13px; }
+        }
+        @media (max-width: 480px) {
+            .bubble-card { width: 130px; height: 130px; }
+            .bubble-card i { font-size: 28px; }
+            .bubble-card .number { font-size: 24px; }
+            .tilt-grid { grid-template-columns: 1fr; }
+            .radial-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-card { min-width: 240px; }
+            .btn-primary, .btn-outline, .btn-smart { padding: 10px 20px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER PLACEHOLDER - Header will load here -->
+<div id="header-placeholder"></div>
+
+<div class="container">
+
+    <!-- SECTION 1: HERO -->
+    <section class="hero-circle" data-aos="reveal-scale">
+        <img class="hero-circle-bg" src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=1600" alt="crop field">
+        <div class="overlay"></div>
+        <div class="hero-circle-content">
+            <div style="display: inline-block; background: rgba(230,180,34,0.2); backdrop-filter: blur(5px); padding: 6px 18px; border-radius: 50px; margin-bottom: 15px; font-size: 14px;">🔍 Real-Time Intelligence</div>
+            <h1>Deep <span>Crop Insights</span> at Your Fingertips</h1>
+            <p>AI-powered analytics that transform raw field data into actionable farming decisions</p>
+            <button class="btn-smart" onclick="window.location.href='404.html'"><i class="fas fa-chart-simple"></i> Explore Dashboard</button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Bubble Cards -->
+    <section data-aos="reveal-up">
+        <div class="section-header-unique"><h2>Key <span class="accent">Metrics</span></h2><div class="subtitle">Real-time crop performance indicators</div></div>
+        <div class="bubble-grid">
+            <div class="bubble-card" data-aos="reveal-scale"><i class="fas fa-leaf"></i><div class="number">94%</div><div>Health Score</div></div>
+            <div class="bubble-card" data-aos="reveal-scale" data-aos-delay="50"><i class="fas fa-chart-line"></i><div class="number">32%</div><div>Yield Gain</div></div>
+            <div class="bubble-card" data-aos="reveal-scale" data-aos-delay="100"><i class="fas fa-tint"></i><div class="number">85%</div><div>Water Saved</div></div>
+            <div class="bubble-card" data-aos="reveal-scale" data-aos-delay="150"><i class="fas fa-bug"></i><div class="number">87%</div><div>Pest Detection</div></div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Zigzag Timeline - CORRECTED ICON -->
+<section data-aos="reveal-left">
+    <div class="section-header-unique"><h2>Crop <span class="accent">Lifecycle</span> Insights</h2><div class="subtitle">AI recommendations at every growth stage</div></div>
+    <div class="zigzag-container">
+        <div class="zigzag-item"><div class="zigzag-icon"><i class="fas fa-seedling"></i></div><div class="zigzag-content"><h3>🌱 Planting Phase</h3><p>Optimal planting window detected: March 15-25. Soil temperature ideal at 15°C.</p><button class="btn-smart" style="padding:8px 20px; font-size:14px;" onclick="window.location.href='404.html'">View Details →</button></div></div>
+        <div class="zigzag-item"><div class="zigzag-icon"><i class="fas fa-leaf"></i></div><div class="zigzag-content"><h3>🌿 Vegetative Growth</h3><p>Nitrogen deficiency detected in Field B. Apply 45kg/hectare within 3 days.</p><button class="btn-smart" style="padding:8px 20px; font-size:14px;" onclick="window.location.href='404.html'">View Details →</button></div></div>
+        <div class="zigzag-item"><div class="zigzag-icon"><i class="fas fa-seedling"></i></div><div class="zigzag-content"><h3>🌸 Flowering Stage</h3><p>Pollination success rate: 89%. Water stress moderate. Increase irrigation.</p><button class="btn-smart" style="padding:8px 20px; font-size:14px;" onclick="window.location.href='404.html'">View Details →</button></div></div>
+        <div class="zigzag-item"><div class="zigzag-icon"><i class="fas fa-wheat-alt"></i></div><div class="zigzag-content"><h3>🌾 Harvest Readiness</h3><p>Expected harvest: June 20-28. Moisture levels optimal at 18%.</p><button class="btn-smart" style="padding:8px 20px; font-size:14px;" onclick="window.location.href='404.html'">View Details →</button></div></div>
+    </div>
+</section>
+
+    <!-- SECTION 4: 3D Tilt Cards -->
+    <section data-aos="reveal-rotate">
+        <div class="section-header-unique"><h2>Early Disease <span class="accent">Detection</span></h2><div class="subtitle">AI-identified threats with treatment plans</div></div>
+        <div class="tilt-grid">
+            <div class="tilt-card"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600" alt="leaf rust"><div class="content"><h3>Wheat Leaf Rust</h3><span style="background:#fee; color:#c00; padding:4px 12px; border-radius:20px; font-size:12px;">High Risk</span><p style="margin-top:10px;">Detected in 3 fields. Fungicide application recommended.</p><button class="btn-outline" style="padding:8px 20px; margin-top:15px;" onclick="window.location.href='404.html'">View Treatment</button></div></div>
+            <div class="tilt-card"><img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600" alt="corn blight"><div class="content"><h3>Corn Blight</h3><span style="background:#fff3e0; color:#e6b422; padding:4px 12px; border-radius:20px; font-size:12px;">Medium Risk</span><p style="margin-top:10px;">Monitoring active. Preventive measures available.</p><button class="btn-outline" style="padding:8px 20px; margin-top:15px;" onclick="window.location.href='404.html'">View Treatment</button></div></div>
+            <div class="tilt-card"><img src="https://images.unsplash.com/photo-1592982537447-6f2a6a0c7f1c?w=600" alt="soybean rust"><div class="content"><h3>Soybean Rust</h3><span style="background:#e0f5e8; color:#3c8d5e; padding:4px 12px; border-radius:20px; font-size:12px;">Low Risk</span><p style="margin-top:10px;">Under control. Routine monitoring ongoing.</p><button class="btn-outline" style="padding:8px 20px; margin-top:15px;" onclick="window.location.href='404.html'">View Treatment</button></div></div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: Radial Progress Rings -->
+    <section data-aos="reveal-up">
+        <div class="section-header-unique"><h2>Crop Health <span class="accent">Indicators</span></h2><div class="subtitle">Real-time health scores by crop type</div></div>
+        <div class="radial-grid">
+            <div class="radial-item"><div class="progress-ring"><svg width="120" height="120"><circle cx="60" cy="60" r="50" stroke="#e0e8d8" stroke-width="8" fill="none"/><circle class="progress" cx="60" cy="60" r="50" stroke="#3c8d5e" stroke-width="8" fill="none" stroke-dasharray="314" stroke-dashoffset="25"/></svg><div class="ring-value">92%</div></div><h3>Wheat</h3><p>Excellent</p></div>
+            <div class="radial-item"><div class="progress-ring"><svg width="120" height="120"><circle cx="60" cy="60" r="50" stroke="#e0e8d8" stroke-width="8" fill="none"/><circle class="progress" cx="60" cy="60" r="50" stroke="#3c8d5e" stroke-width="8" fill="none" stroke-dasharray="314" stroke-dashoffset="69"/></svg><div class="ring-value">78%</div></div><h3>Corn</h3><p>Good</p></div>
+            <div class="radial-item"><div class="progress-ring"><svg width="120" height="120"><circle cx="60" cy="60" r="50" stroke="#e0e8d8" stroke-width="8" fill="none"/><circle class="progress" cx="60" cy="60" r="50" stroke="#3c8d5e" stroke-width="8" fill="none" stroke-dasharray="314" stroke-dashoffset="38"/></svg><div class="ring-value">88%</div></div><h3>Soybean</h3><p>Excellent</p></div>
+            <div class="radial-item"><div class="progress-ring"><svg width="120" height="120"><circle cx="60" cy="60" r="50" stroke="#e0e8d8" stroke-width="8" fill="none"/><circle class="progress" cx="60" cy="60" r="50" stroke="#3c8d5e" stroke-width="8" fill="none" stroke-dasharray="314" stroke-dashoffset="94"/></svg><div class="ring-value">70%</div></div><h3>Rice</h3><p>Fair</p></div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: Diagonal Split -->
+    <section class="diagonal-split" data-aos="reveal-left">
+        <div class="diagonal-inner">
+            <div><div class="counter-box"><div class="counter-number" id="counter1">0</div><p>Acres Analyzed</p></div><div class="counter-box" style="margin-top:20px;"><div class="counter-number" id="counter2">0</div><p>Farmers Benefited</p></div></div>
+            <div class="diagonal-video"><video autoplay loop muted playsinline style="width:100%; border-radius:30px;"><source src="https://assets.mixkit.co/videos/preview/mixkit-drone-flying-over-agricultural-field-42817-large.mp4" type="video/mp4"></video><button class="btn-primary" style="margin-top:20px; width:100%;" onclick="window.location.href='404.html'">Watch Full Analysis →</button></div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: Accordion -->
+    <section data-aos="reveal-up">
+        <div class="section-header-unique"><h2>Deep Dive <span class="accent">FAQs</span></h2><div class="subtitle">Everything you need to know about crop insights</div></div>
+        <div class="accordion-container">
+            <div class="accordion-item"><div class="accordion-header">🌾 How accurate are the crop health predictions? <i class="fas fa-chevron-down"></i></div><div class="accordion-content">Our AI models achieve 94% accuracy in crop health prediction, validated by agronomists across 10,000+ fields.</div></div>
+            <div class="accordion-item"><div class="accordion-header">📊 What data sources are used for analysis? <i class="fas fa-chevron-down"></i></div><div class="accordion-content">We integrate satellite imagery, drone surveys, IoT soil sensors, weather stations, and historical yield data.</div></div>
+            <div class="accordion-item"><div class="accordion-header">⏱️ How often is the data updated? <i class="fas fa-chevron-down"></i></div><div class="accordion-content">Real-time sensor data updates every 15 minutes. Satellite imagery refreshes daily.</div></div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: Horizontal Gallery -->
+    <section data-aos="reveal-right">
+        <div class="section-header-unique"><h2>Crop Health <span class="accent">Gallery</span></h2><div class="subtitle">Visual insights from our monitoring system</div></div>
+        <div class="scroll-gallery">
+            <div class="gallery-card"><img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=400" alt="wheat"><div class="content"><h3>Healthy Wheat Field</h3><p>NDVI Score: 0.89</p><button class="btn-smart" style="padding:8px 20px;" onclick="window.location.href='404.html'">View Analysis</button></div></div>
+            <div class="gallery-card"><img src="https://images.unsplash.com/photo-1563514227147-6d2ff665c6cf?w=400" alt="irrigation"><div class="content"><h3>Irrigation Stress</h3><p>Water deficit detected</p><button class="btn-smart" style="padding:8px 20px;" onclick="window.location.href='404.html'">View Analysis</button></div></div>
+            <div class="gallery-card"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400" alt="pest"><div class="content"><h3>Pest Infestation</h3><p>Early stage detected</p><button class="btn-smart" style="padding:8px 20px;" onclick="window.location.href='404.html'">View Analysis</button></div></div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: Comparison Table - Fully Responsive -->
+    <section data-aos="reveal-scale">
+        <div class="section-header-unique"><h2>Crop <span class="accent">Comparison</span></h2><div class="subtitle">Performance metrics across different crops</div></div>
+        <div class="compare-table">
+            <table>
+                <thead><tr><th>Crop</th><th>Yield (tons/acre)</th><th>Water Usage (L/acre)</th><th>Health Score</th><th>Risk Level</th></tr></thead>
+                <tbody>
+                    <tr><td>🌾 Wheat</td><td>4.2</td><td>850</td><td>92%</td><td>Low</td></tr>
+                    <tr><td>🌽 Corn</td><td>3.8</td><td>1,200</td><td>78%</td><td>Medium</td></tr>
+                    <tr><td>🌱 Soybean</td><td>2.9</td><td>650</td><td>88%</td><td>Low</td></tr>
+                    <tr><td>🍚 Rice</td><td>5.1</td><td>2,100</td><td>70%</td><td>High</td></tr>
+                </tbody>
+            </table>
+            <div style="padding:20px; text-align:center;"><button class="btn-primary" onclick="window.location.href='404.html'">Download Full Report</button></div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: Magnetic CTA -->
+    <section class="magnetic-cta" data-aos="reveal-up">
+        <div class="overlay"></div>
+        <div class="magnetic-content">
+            <h2>Ready for Smarter Crop Decisions?</h2>
+            <p style="font-size: 16px; margin: 15px 0;">Join 50,000+ farmers using AgriStack Crop Insights</p>
+            <div class="magnetic-btn" onclick="window.location.href='404.html'">Start Free Trial →</div>
+        </div>
+    </section>
+</div>
+
+<div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+<!-- FOOTER PLACEHOLDER - Footer will load here -->
+<div id="footer-placeholder"></div>
+
+<script>
+
+    // ===== COMPLETE HEADER & FOOTER LOADER WITH HAMBURGER MENU =====
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // ===== FUNCTION TO SET BODY PADDING BASED ON HEADER HEIGHT =====
+    function setBodyPadding() {
+        // CHANGE: Look for 'agri-header' instead of 'growerhub-header'
+        const header = document.querySelector('.agri-header, header');
+        if (header) {
+            const headerHeight = header.offsetHeight;
+            document.body.style.paddingTop = headerHeight + 'px';
+        } else {
+            document.body.style.paddingTop = '0px';
+        }
+    }
+
+    // ===== LOAD HEADER =====
+fetch('header.html')
+    .then(response => {
+        if (!response.ok) throw new Error('Header file not found');
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById('header-placeholder').innerHTML = data;
+        
+        // Wait a tiny moment for the header to be fully rendered in DOM
+        setTimeout(function() {
+            setBodyPadding();
+        }, 50);
+        
+        initHamburgerMenu();
+        initScrollEffect();
+        
+        window.addEventListener('resize', function() {
+            setBodyPadding();
+        });
+    })
+
+    // ===== LOAD FOOTER =====
+    fetch('footer.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Footer file not found');
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById('footer-placeholder').innerHTML = data;
+        })
+        .catch(error => {
+            console.warn('Footer could not be loaded:', error);
+            document.getElementById('footer-placeholder').innerHTML = 
+                '<div style="background:#1e3a2f; color:#c8e6b5; padding:2rem; text-align:center;">⚠️ Footer Not Found - Check footer.html file</div>';
+        });
+
+    // ===== HAMBURGER MENU FUNCTIONALITY =====
+    function initHamburgerMenu() {
+        const hamburger = document.getElementById('hamburgerBtn');
+        const fullscreenMenu = document.getElementById('fullscreenMenu');
+        const closeBtn = document.getElementById('closeMenuBtn');
+        
+        if (!hamburger || !fullscreenMenu) return;
+        
+        function openMenu() {
+            fullscreenMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMenu() {
+            fullscreenMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        hamburger.addEventListener('click', function(e) {
+            e.preventDefault();
+            openMenu();
+        });
+        
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                closeMenu();
+            });
+        }
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && fullscreenMenu.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+        
+        const mobileLinks = document.querySelectorAll('.mobile-nav-links a, .mobile-actions a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                closeMenu();
+            });
+        });
+        
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 1000 && fullscreenMenu.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+    }
+    
+    // ===== HEADER SCROLL EFFECT =====
+    function initScrollEffect() {
+        // Also change this to look for 'agri-header'
+        const header = document.querySelector('.agri-header');
+        if (!header) return;
+        
+        function handleScroll() {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+        
+        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+    }
+});
+        //======================================================
+    // AOS
+    const aosScript = document.createElement('script');
+    aosScript.src = 'https://unpkg.com/aos@2.3.1/dist/aos.js';
+    document.head.appendChild(aosScript);
+    aosScript.onload = () => AOS.init({ duration: 800, once: false, mirror: true });
+
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => backToTop.classList.toggle('show', window.scrollY > 500));
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Animated Counters
+    function animateCounter(element, target) {
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) { element.textContent = target.toLocaleString(); clearInterval(timer); }
+            else { element.textContent = Math.floor(current).toLocaleString(); }
+        }, 30);
+    }
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(document.getElementById('counter1'), 12500);
+                animateCounter(document.getElementById('counter2'), 50000);
+                observer.unobserve(entry.target);
+            }
+        });
+    });
+    const counterSection = document.querySelector('.diagonal-split');
+    if (counterSection) observer.observe(counterSection);
+
+    // Accordion
+    document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('i');
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.display = 'block';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        });
+    });
+
+    // All buttons redirect to 404
+    document.querySelectorAll('button, .magnetic-btn').forEach(btn => {
+        if (!btn.hasAttribute('onclick')) btn.addEventListener('click', () => window.location.href = '404.html');
+    });
+
+    // Progress ring animation
+    const ringObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const circles = entry.target.querySelectorAll('.progress');
+                circles.forEach(circle => {
+                    const offset = circle.getAttribute('stroke-dashoffset');
+                    if (offset) circle.style.strokeDashoffset = offset;
+                });
+                ringObserver.unobserve(entry.target);
+            }
+        });
+    });
+    document.querySelectorAll('.radial-item').forEach(item => ringObserver.observe(item));
+</script>
+</body>
+</html>

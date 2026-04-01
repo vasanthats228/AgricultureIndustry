@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>AgriStack | Farmer Login - Agricultural Dashboard</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter + Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #eef3e6 0%, #dce8cd 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .login-container {
+            max-width: 520px;
+            width: 100%;
+        }
+
+        /* Back to Home */
+        .back-home-wrapper {
+            margin-bottom: 0.8rem;
+        }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            text-decoration: none;
+            color: #3c8d5e;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            background: rgba(60, 141, 94, 0.15);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(60, 141, 94, 0.3);
+        }
+
+        .back-home i {
+            font-size: 0.9rem;
+        }
+
+        .back-home:hover {
+            background: #3c8d5e;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* login card */
+        .login-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -12px rgba(30, 58, 47, 0.15);
+            padding: 2rem 1.8rem 1.8rem;
+            width: 100%;
+            border: 1px solid #e0e8d8;
+        }
+
+        /* logo wrapper - circular logo with background */
+        .logo-wrapper {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-wrapper img {
+            max-width: 100px;
+            height: 100px;
+            width: 100px;
+            display: block;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #3c8d5e;
+            padding: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* fallback text logo */
+        .logo-fallback {
+            width: 100px;
+            height: 100px;
+            background: #3c8d5e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .logo-fallback span {
+            color: #e6b422;
+        }
+
+        /* headings */
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e3a2f;
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .subhead {
+            color: #5a7c68;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* form groups */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1e3a2f;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        /* dropdown */
+        select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1.5px solid #e0e8d8;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #1e3a2f;
+            background: white;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233c8d5e' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #e6b422;
+        }
+
+        .hint-text {
+            font-size: 0.7rem;
+            color: #7a9e88;
+            margin-top: 0.3rem;
+            margin-left: 0.5rem;
+        }
+
+        /* input fields */
+        input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1.5px solid #e0e8d8;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #1e3a2f;
+            background: white;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e6b422;
+        }
+
+        .input-error {
+            border-color: #dc3545 !important;
+        }
+
+        .error-message {
+            font-size: 0.7rem;
+            color: #dc3545;
+            margin-top: 0.3rem;
+            margin-left: 0.5rem;
+        }
+
+        /* email wrapper with checkmark */
+        .email-input-wrapper {
+            position: relative;
+        }
+
+        .email-input-wrapper i {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #3c8d5e;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .email-input-wrapper.valid i {
+            display: block;
+        }
+
+        /* remember and forgot row */
+        .row-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 1rem 0 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #5a7c68;
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #e6b422;
+        }
+
+        .forgot-link {
+            color: #e6b422;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+            color: #3c8d5e;
+        }
+
+        /* login button */
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #3c8d5e, #2a6b48);
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(60, 141, 94, 0.25);
+            margin-bottom: 1.5rem;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #e6b422, #d4a017);
+            color: #1e3a2f;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(230, 180, 34, 0.3);
+        }
+
+        /* signup link */
+        .signup-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5a7c68;
+            margin-bottom: 1.5rem;
+        }
+
+        .signup-text a {
+            color: #e6b422;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .signup-text a:hover {
+            text-decoration: underline;
+            color: #3c8d5e;
+        }
+
+        /* demo credentials box - Agriculture Themed */
+        .demo-box {
+            background: #faf7e8;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e6b42230;
+        }
+
+        .demo-box h4 {
+            color: #1e3a2f;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .demo-box h4 i {
+            color: #e6b422;
+        }
+
+        .demo-box p {
+            color: #5a7c68;
+            font-size: 0.75rem;
+            margin-bottom: 0.3rem;
+            font-family: monospace;
+        }
+
+        .demo-box p strong {
+            color: #3c8d5e;
+        }
+
+        /* security footer - Agriculture Themed */
+        .security-footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #7a9e88;
+            border-top: 1px solid #e0e8d8;
+            padding-top: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .security-footer i {
+            color: #e6b422;
+            font-size: 0.7rem;
+        }
+
+        .security-footer span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* responsive */
+        @media (max-width: 500px) {
+            .login-card {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .row-flex {
+                flex-direction: column;
+                gap: 0.8rem;
+                align-items: flex-start;
+            }
+            
+            .logo-wrapper img {
+                max-width: 80px;
+                height: 80px;
+                width: 80px;
+            }
+            
+            .logo-fallback {
+                width: 80px;
+                height: 80px;
+                font-size: 22px;
+            }
+            
+            .back-home {
+                padding: 0.4rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .login-card {
+                padding: 1.2rem;
+            }
+            
+            h1 {
+                font-size: 1.4rem;
+            }
+            
+            .subhead {
+                font-size: 0.75rem;
+            }
+            
+            .security-footer {
+                gap: 0.6rem;
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Back to Home -->
+        <div class="back-home-wrapper">
+            <a href="home.html" class="back-home">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+
+        <!-- login card -->
+        <div class="login-card">
+            <!-- logo - circular with background -->
+            <div class="logo-wrapper">
+                <a href="index.html">
+                    <img src="logo2.webp" alt="AgriStack" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'logo-fallback\'>A<span>S</span></div>';">
+                </a>
+            </div>
+
+            <!-- title -->
+            <h1>Welcome Back, Farmer!</h1>
+            <div class="subhead">Login to manage your farm, track crops, and monitor soil health</div>
+
+            <!-- login form -->
+            <form id="loginForm" onsubmit="return validateLogin()">
+                <!-- Login As - DROPDOWN with 2 agricultural roles only -->
+                <div class="form-group">
+                    <label><i class="fas fa-tractor"></i> Login As</label>
+                    <select id="loginAs" required>
+                        <option value="" disabled selected>Select your role</option>
+                        <option value="farmer">Farmer / Grower</option>
+                        <option value="agronomist">Agronomist / Advisor</option>
+                    </select>
+                    <div class="hint-text">Select your role to access your agricultural dashboard</div>
+                </div>
+
+                <!-- Email Address -->
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email Address</label>
+                    <div class="email-input-wrapper" id="emailWrapper">
+                        <input type="email" id="email" placeholder="farmer@agristack.com" value="" required>
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div id="emailError" class="error-message"></div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" value="" required>
+                    <div id="passwordError" class="error-message"></div>
+                </div>
+
+                <!-- Remember me and Forgot password -->
+                <div class="row-flex">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember"> Remember me
+                    </label>
+                    <a href="404.html" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <!-- Login button -->
+                <button type="submit" class="login-btn">Login to AgriStack Dashboard →</button>
+            </form>
+
+            <!-- Sign up link -->
+            <div class="signup-text">
+                New to smart farming? <a href="signup.html">Create your farm account →</a>
+            </div>
+
+            <!-- Demo credentials box - Agriculture Focused with 2 roles -->
+            <div class="demo-box">
+                <h4><i class="fas fa-seedling"></i> Demo Credentials:</h4>
+                <p><strong>🌾 Farmer:</strong> farmer@agristack.com</p>
+                <p><strong>🌿 Agronomist:</strong> agronomist@agristack.com</p>
+                <p><strong>🔐 Password:</strong> AgriStack@2024</p>
+                <p style="margin-top: 8px; font-size: 0.7rem;">*Password: Min 8 chars, 1 uppercase, 1 number, 1 special character</p>
+            </div>
+
+            <!-- Security footer - Agriculture Themed -->
+            <div class="security-footer">
+                <span><i class="fas fa-leaf"></i> USDA Certified</span>
+                <span><i class="fas fa-shield-alt"></i> Farm Data Protected</span>
+                <span><i class="fas fa-chart-line"></i> Real-time Crop Analytics</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- validation script with inline errors (no popups) -->
+    <script>
+        function validateLogin() {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const loginAs = document.getElementById('loginAs').value;
+            const remember = document.getElementById('remember');
+            const emailWrapper = document.getElementById('emailWrapper');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const checkboxGroup = document.querySelector('.row-flex');
+            
+            // Reset errors
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('passwordError').textContent = '';
+            emailInput.classList.remove('input-error');
+            passwordInput.classList.remove('input-error');
+            emailWrapper.classList.remove('valid');
+            
+            // Remove existing checkbox error
+            const existingCheckboxError = document.getElementById('checkboxError');
+            if (existingCheckboxError) existingCheckboxError.remove();
+            
+            let isValid = true;
+
+            // Role validation
+            if (!loginAs) {
+                let roleError = document.getElementById('roleError');
+                if (!roleError) {
+                    roleError = document.createElement('div');
+                    roleError.id = 'roleError';
+                    roleError.className = 'error-message';
+                    document.querySelector('.form-group').appendChild(roleError);
+                }
+                roleError.textContent = 'Please select your role';
+                isValid = false;
+            } else {
+                const roleError = document.getElementById('roleError');
+                if (roleError) roleError.remove();
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                document.getElementById('emailError').textContent = 'Email is required';
+                emailInput.classList.add('input-error');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                document.getElementById('emailError').textContent = 'Enter a valid email address (e.g., name@agristack.com)';
+                emailInput.classList.add('input-error');
+                isValid = false;
+            } else {
+                emailWrapper.classList.add('valid');
+            }
+
+            // Password validation: min 8 chars, 1 uppercase, 1 number, 1 special
+            const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{8,}$/;
+            if (!password) {
+                document.getElementById('passwordError').textContent = 'Password is required';
+                passwordInput.classList.add('input-error');
+                isValid = false;
+            } else if (!passwordRegex.test(password)) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 8 characters, include 1 uppercase, 1 number, and 1 special character';
+                passwordInput.classList.add('input-error');
+                isValid = false;
+            }
+
+            // Remember me checkbox validation
+            if (!remember.checked) {
+                let checkboxError = document.getElementById('checkboxError');
+                if (!checkboxError) {
+                    checkboxError = document.createElement('div');
+                    checkboxError.id = 'checkboxError';
+                    checkboxError.className = 'error-message';
+                    checkboxGroup.parentNode.insertBefore(checkboxError, checkboxGroup.nextSibling);
+                }
+                checkboxError.textContent = 'Please confirm to remember your login';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Redirect based on selection - only 2 options
+                if (loginAs === 'farmer') {
+                    window.location.href = 'farmer-dashboard.html';
+                } else if (loginAs === 'agronomist') {
+                    window.location.href = 'agronomist-dashboard.html';
+                } else {
+                    window.location.href = '404.html';
+                }
+            }
+            
+            return false;
+        }
+
+        // Real-time email validation for checkmark
+        document.getElementById('email').addEventListener('input', function(e) {
+            const email = e.target.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const wrapper = document.getElementById('emailWrapper');
+            
+            if (emailRegex.test(email)) {
+                wrapper.classList.add('valid');
+            } else {
+                wrapper.classList.remove('valid');
+            }
+        });
+    </script>
+</body>
+</html>

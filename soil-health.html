@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Soil Health-Agriculture Industry</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Outfit', sans-serif;
+            background: #f0f5e8;
+            overflow-x: hidden;
+            width: 100%;
+            padding-top: 0 !important;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        section {
+            margin: 100px 0;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Section Headers - Same as Crop Insights */
+        .section-header-unique {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header-unique h2 {
+            font-size: clamp(32px, 5vw, 44px);
+            font-weight: 700;
+            color: #1e3a2f;
+            position: relative;
+            display: inline-block;
+        }
+        .section-header-unique .accent {
+            color: #e6b422;
+        }
+        .section-header-unique .subtitle {
+            font-size: 16px;
+            color: #5a7c68;
+            margin-top: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Animation Classes - Same as Crop Insights */
+        [data-aos="reveal-left"] {
+            transform: translateX(-60px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        [data-aos="reveal-right"] {
+            transform: translateX(60px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        [data-aos="reveal-up"] {
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        [data-aos="reveal-scale"] {
+            transform: scale(0.8);
+            opacity: 0;
+            transition: all 0.7s ease;
+        }
+        [data-aos="reveal-rotate"] {
+            transform: rotateY(90deg);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        [data-aos].aos-animate {
+            transform: translate(0) scale(1) rotateY(0);
+            opacity: 1;
+        }
+
+        /* Buttons - Same as Crop Insights */
+        .btn-primary, .btn-outline, .btn-smart {
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: #3c8d5e;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #e6b422;
+            color: #1e3a2f;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(230, 180, 34, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #3c8d5e;
+            color: #3c8d5e;
+        }
+        .btn-outline:hover {
+            background: #3c8d5e;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(60, 141, 94, 0.2);
+        }
+        .btn-smart {
+            background: linear-gradient(135deg, #3c8d5e, #e6b422);
+            color: white;
+        }
+        .btn-smart:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(60, 141, 94, 0.3);
+        }
+
+        /* Back to Top - Same as Crop Insights */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #3c8d5e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            border: 2px solid #e6b422;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: #e6b422;
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* SECTION 1: HERO - Soil Themed (Same style as Crop Insights) */
+        .hero-soil {
+            min-height: 85vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 40px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e3a2f, #2a5a3e);
+            margin-top: 150px;
+        }
+        .hero-soil-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        .hero-soil .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(30,58,47,0.4), rgba(30,58,47,0.85));
+            z-index: 1;
+        }
+        .hero-soil-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+            padding: 30px 20px;
+            width: 100%;
+        }
+        .hero-soil-content h1 {
+            font-size: clamp(32px, 6vw, 58px);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .hero-soil-content h1 span { color: #e6b422; }
+        .hero-soil-content p {
+            color: rgba(255,255,255,0.9);
+            font-size: clamp(14px, 4vw, 18px);
+            margin-bottom: 30px;
+        }
+
+        /* SECTION 2: Bubble Cards - Same Style */
+        .bubble-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .bubble-card {
+            background: white;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        .bubble-card:hover {
+            transform: scale(1.08) translateY(-10px);
+            background: #e6b422;
+            box-shadow: 0 25px 40px rgba(230, 180, 34, 0.3);
+        }
+        .bubble-card i {
+            font-size: 42px;
+            color: #3c8d5e;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        .bubble-card:hover i { color: #1e3a2f; transform: scale(1.1); }
+        .bubble-card .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1e3a2f;
+        }
+
+        /* SECTION 3: Soil Profile - Vertical Stack (Unique) */
+        .profile-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .layer-item {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background: white;
+            border-radius: 25px;
+            padding: 20px 25px;
+            transition: all 0.3s;
+        }
+        .layer-item:hover { transform: translateX(15px); background: #f5f5e8; }
+        .layer-color {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+        }
+        .layer-content { flex: 1; }
+        .layer-content h3 { color: #1e3a2f; margin-bottom: 5px; }
+
+        /* SECTION 4: pH Scale Meter - Unique */
+        .ph-scale-container {
+            background: white;
+            border-radius: 40px;
+            padding: 40px;
+            text-align: center;
+        }
+        .ph-gradient {
+            background: linear-gradient(90deg, #d9534f, #f0ad4e, #5cb85c, #5bc0de, #428bca);
+            border-radius: 50px;
+            padding: 20px;
+            color: white;
+        }
+        .ph-indicator {
+            width: 100%;
+            height: 50px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 30px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .ph-marker {
+            position: absolute;
+            width: 25px;
+            height: 70px;
+            background: white;
+            border-radius: 12px;
+            top: -10px;
+            transform: translateX(-50%);
+            transition: left 1s ease;
+        }
+
+        /* SECTION 5: Soil Test Results - Progress Bars */
+        .test-results {
+            background: white;
+            border-radius: 40px;
+            padding: 45px;
+        }
+        .test-item { margin-bottom: 30px; }
+        .test-label { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: 600; color: #1e3a2f; }
+        .test-bar { height: 12px; background: #e0e8d8; border-radius: 20px; overflow: hidden; }
+        .test-fill { height: 100%; background: #3c8d5e; border-radius: 20px; width: 0%; transition: width 1s ease; }
+
+        /* SECTION 6: Comparison Cards */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        .compare-card {
+            background: white;
+            border-radius: 32px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .compare-card:hover { transform: translateY(-10px); box-shadow: 0 20px 35px rgba(0,0,0,0.1); }
+        .compare-card.bad { border-top: 5px solid #d9534f; }
+        .compare-card.good { border-top: 5px solid #5cb85c; }
+
+        /* SECTION 7: Soil Microbes Grid */
+        .microbes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        .microbe-card {
+            background: white;
+            border-radius: 30px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+        .microbe-card:hover { background: #e6b422; transform: scale(1.05); color: #1e3a2f; }
+        .microbe-card i { font-size: 48px; color: #3c8d5e; margin-bottom: 15px; }
+        .microbe-card:hover i { color: #1e3a2f; }
+
+        /* SECTION 8: Video Analysis */
+        .video-analysis {
+            background: linear-gradient(135deg, #1e3a2f, #2a5a3e);
+            border-radius: 40px;
+            padding: 60px;
+            text-align: center;
+        }
+        .video-analysis video {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 28px;
+            margin-top: 30px;
+        }
+
+        /* SECTION 9: Timeline Steps */
+        .timeline-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+        }
+        .timeline-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: #e6b422;
+        }
+        .step {
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            position: relative;
+            background: white;
+            padding: 25px 15px;
+            border-radius: 28px;
+            transition: all 0.3s;
+        }
+        .step:hover { transform: translateY(-8px); background: #e6b422; color: #1e3a2f; }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #3c8d5e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: 800;
+            color: white;
+        }
+
+        /* SECTION 10: CTA */
+        .cta-soil {
+            background: linear-gradient(135deg, #1e3a2f, #3c8d5e);
+            border-radius: 40px;
+            padding: 70px 40px;
+            text-align: center;
+            color: white;
+        }
+
+        /* Responsive Breakpoints - Same as Crop Insights */
+        @media (max-width: 992px) {
+            .compare-grid { grid-template-columns: 1fr; }
+            .microbes-grid { grid-template-columns: repeat(2, 1fr); }
+            .bubble-card { width: 150px; height: 150px; }
+            .bubble-card i { font-size: 32px; }
+            .bubble-card .number { font-size: 28px; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            section { margin: 60px 0; }
+            .hero-soil { min-height: 70vh; border-radius: 30px; }
+            .hero-soil-content { padding: 20px; }
+            .layer-item { flex-direction: column; text-align: center; }
+            .test-results { padding: 25px; }
+            .video-analysis { padding: 40px 20px; }
+            .timeline-steps::before { display: none; }
+            .step { min-width: 100%; }
+            .microbes-grid { grid-template-columns: 1fr; }
+            .cta-soil { padding: 40px 20px; }
+        }
+        @media (max-width: 480px) {
+            .bubble-card { width: 130px; height: 130px; }
+            .bubble-card i { font-size: 28px; }
+            .bubble-card .number { font-size: 24px; }
+            .btn-primary, .btn-outline, .btn-smart { padding: 10px 20px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER PLACEHOLDER - Header will load here -->
+<div id="header-placeholder"></div>
+
+
+<div class="container">
+
+    <!-- SECTION 1: HERO - Soil Theme -->
+    <section class="hero-soil" data-aos="reveal-scale">
+        <img class="hero-soil-bg" src="ag11.webp" alt="soil health">
+        <div class="overlay"></div>
+        <div class="hero-soil-content">
+            <div style="display: inline-block; background: rgba(230,180,34,0.2); backdrop-filter: blur(5px); padding: 6px 18px; border-radius: 50px; margin-bottom: 15px; font-size: 14px;">🌱 SOIL INTELLIGENCE</div>
+            <h1>Soil <span>Health</span><br>Foundation of Agriculture</h1>
+            <p>Monitor pH levels, nutrients, organic matter, and microbial activity with our advanced soil analytics platform.</p>
+            <button class="btn-smart" onclick="window.location.href='404.html'"><i class="fas fa-flask"></i> Test Your Soil</button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Bubble Cards - Soil Metrics -->
+    <section data-aos="reveal-up">
+        <div class="section-header-unique"><h2>Key <span class="accent">Soil Metrics</span></h2><div class="subtitle">Essential parameters for soil vitality</div></div>
+        <div class="bubble-grid">
+            <div class="bubble-card" data-aos="reveal-scale"><i class="fas fa-flask"></i><div class="number">6.8</div><div>Optimal pH</div></div>
+            <div class="bubble-card" data-aos="reveal-scale" data-aos-delay="50"><i class="fas fa-chart-line"></i><div class="number">4.2%</div><div>Organic Matter</div></div>
+            <div class="bubble-card" data-aos="reveal-scale" data-aos-delay="100"><i class="fas fa-tint"></i><div class="number">28%</div><div>Moisture</div></div>
+            <div class="bubble-card" data-aos="reveal-scale" data-aos-delay="150"><i class="fas fa-bacteria"></i><div class="number">10M+</div><div>Microbes/g</div></div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Soil Profile - Vertical Stack -->
+    <section data-aos="reveal-left">
+        <div class="section-header-unique"><h2>Soil <span class="accent">Profile</span></h2><div class="subtitle">Understanding soil layers from topsoil to bedrock</div></div>
+        <div class="profile-stack">
+            <div class="layer-item"><div class="layer-color" style="background: #5a3a1a;"></div><div class="layer-content"><h3>Topsoil (O Horizon)</h3><p>Organic matter, humus, rich in nutrients. Most fertile layer.</p></div></div>
+            <div class="layer-item"><div class="layer-color" style="background: #8b5a2b;"></div><div class="layer-content"><h3>Subsoil (A Horizon)</h3><p>Mineral particles, clay, iron. Holds water and nutrients.</p></div></div>
+            <div class="layer-item"><div class="layer-color" style="background: #b87c4a;"></div><div class="layer-content"><h3>Parent Material (B Horizon)</h3><p>Weathered rock, minerals. Forms the base of soil formation.</p></div></div>
+            <div class="layer-item"><div class="layer-color" style="background: #d4b48c;"></div><div class="layer-content"><h3>Bedrock (C Horizon)</h3><p>Solid rock layer beneath all soil horizons.</p></div></div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: pH Scale Meter -->
+    <section data-aos="reveal-rotate">
+        <div class="section-header-unique"><h2>Soil <span class="accent">pH Scale</span></h2><div class="subtitle">Understanding soil acidity and alkalinity</div></div>
+        <div class="ph-scale-container">
+            <div class="ph-gradient">
+                <div style="display: flex; justify-content: space-between;"><span>Acidic</span><span>Neutral</span><span>Alkaline</span></div>
+                <div class="ph-indicator" id="phIndicator">
+                    <div class="ph-marker" id="phMarker" style="left: 40%;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>4.0</span><span>5.0</span><span>6.0</span><span>7.0</span><span>8.0</span><span>9.0</span>
+                </div>
+                <p style="margin-top: 15px;">Your Soil pH: <strong id="phValue">6.8</strong> - Optimal Range</p>
+            </div>
+            <button class="btn-outline" style="margin-top: 25px;" onclick="window.location.href='404.html'">Learn to Adjust pH →</button>
+        </div>
+    </section>
+
+    <!-- SECTION 5: Soil Test Results - Progress Bars -->
+    <section class="test-results" data-aos="reveal-up">
+        <div class="section-header-unique"><h2>Soil <span class="accent">Test Results</span></h2><div class="subtitle">Real-time nutrient analysis</div></div>
+        <div class="test-item"><div class="test-label"><span>Nitrogen (N)</span><span id="nValue">0%</span></div><div class="test-bar"><div class="test-fill" id="nFill"></div></div></div>
+        <div class="test-item"><div class="test-label"><span>Phosphorus (P)</span><span id="pValue">0%</span></div><div class="test-bar"><div class="test-fill" id="pFill"></div></div></div>
+        <div class="test-item"><div class="test-label"><span>Potassium (K)</span><span id="kValue">0%</span></div><div class="test-bar"><div class="test-fill" id="kFill"></div></div></div>
+        <div class="test-item"><div class="test-label"><span>Organic Matter</span><span id="omValue">0%</span></div><div class="test-bar"><div class="test-fill" id="omFill"></div></div></div>
+        <div style="text-align: center; margin-top: 30px;"><button class="btn-primary" onclick="window.location.href='404.html'">Full Analysis Report</button></div>
+    </section>
+
+    <!-- SECTION 6: Before/After Comparison -->
+    <section data-aos="reveal-left">
+        <div class="section-header-unique"><h2>Before <span class="accent">&</span> After</h2><div class="subtitle">Soil restoration success stories</div></div>
+        <div class="compare-grid">
+            <div class="compare-card bad"><i class="fas fa-tint" style="font-size: 48px; color: #d9534f;"></i><h3>Degraded Soil</h3><p>pH: 4.2 · Organic Matter: 1.2% · Microbial Activity: Low</p><button class="btn-outline" style="margin-top: 15px;" onclick="window.location.href='404.html'">View Case</button></div>
+            <div class="compare-card good"><i class="fas fa-leaf" style="font-size: 48px; color: #5cb85c;"></i><h3>Restored Soil</h3><p>pH: 6.8 · Organic Matter: 4.5% · Microbial Activity: High</p><button class="btn-primary" style="margin-top: 15px;" onclick="window.location.href='404.html'">View Case</button></div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: Soil Microbes Grid -->
+    <section data-aos="reveal-rotate">
+        <div class="section-header-unique"><h2>Soil <span class="accent">Microbiome</span></h2><div class="subtitle">The hidden world beneath our feet</div></div>
+        <div class="microbes-grid">
+            <div class="microbe-card"><i class="fas fa-bacteria"></i><h3>Bacteria</h3><p>Nitrogen fixers · Decomposers</p></div>
+            <div class="microbe-card"><i class="fas fa-spider"></i><h3>Fungi</h3><p>Mycorrhizae · Nutrient absorbers</p></div>
+            <div class="microbe-card"><i class="fas fa-worm"></i><h3>Earthworms</h3><p>Aeration · Organic breakdown</p></div>
+            <div class="microbe-card"><i class="fas fa-seedling"></i><h3>Actinomycetes</h3><p>Decomposition · Antibiotics</p></div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: Video Analysis -->
+    <section class="video-analysis" data-aos="reveal-scale">
+        <div class="tag" style="background:rgba(255,255,255,0.2); color:white; display:inline-block; padding:5px 16px; border-radius:30px;">🎥 SOIL HEALTH LAB</div>
+        <h2 style="color: white; font-size: clamp(28px, 4vw, 36px); margin-top: 20px;">Watch <span style="color:#e6b422;">Soil Testing</span> in Action</h2>
+        <video autoplay loop muted playsinline>
+            <source src="ag3.mp4" type="video/mp4">
+        </video>
+        <button class="btn-primary" style="margin-top: 30px; background: white; color: #1e3a2f;" onclick="window.location.href='404.html'">Watch Full Guide →</button>
+    </section>
+
+    <!-- SECTION 9: Soil Health Timeline -->
+    <section data-aos="reveal-right">
+        <div class="section-header-unique"><h2>Soil <span class="accent">Regeneration</span> Timeline</h2><div class="subtitle">How healthy soil develops over time</div></div>
+        <div class="timeline-steps">
+            <div class="step"><div class="step-number">1</div><h3>Year 1</h3><p>Cover crops planted</p></div>
+            <div class="step"><div class="step-number">2</div><h3>Year 2</h3><p>Organic matter increases</p></div>
+            <div class="step"><div class="step-number">3</div><h3>Year 3</h3><p>Microbial diversity grows</p></div>
+            <div class="step"><div class="step-number">4</div><h3>Year 5+</h3><p>Full soil restoration</p></div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: CTA -->
+    <section class="cta-soil" data-aos="reveal-up">
+        <h2 style="font-size: clamp(32px, 5vw, 42px);">Ready to Test Your Soil?</h2>
+        <p style="margin: 20px 0; font-size: clamp(14px, 4vw, 18px);">Get a complete soil health analysis from our experts</p>
+        <div><button class="btn-primary" style="background: white; color: #1e3a2f; margin-right: 15px;" onclick="window.location.href='404.html'">Order Test Kit</button><button class="btn-outline" style="border-color: white; color: white;" onclick="window.location.href='404.html'">Learn More</button></div>
+    </section>
+</div>
+
+<div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+<!-- FOOTER PLACEHOLDER - Footer will load here -->
+<div id="footer-placeholder"></div>
+
+<script>
+
+    // ===== COMPLETE HEADER & FOOTER LOADER WITH HAMBURGER MENU =====
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // ===== FUNCTION TO SET BODY PADDING BASED ON HEADER HEIGHT =====
+        function setBodyPadding() {
+            const header = document.querySelector('.growerhub-header, header');
+            if (header) {
+                const headerHeight = header.offsetHeight;
+                document.body.style.paddingTop = headerHeight + 'px';
+            } else {
+                document.body.style.paddingTop = '0px';
+            }
+        }
+
+        // ===== LOAD HEADER =====
+        fetch('header.html')
+            .then(response => {
+                if (!response.ok) throw new Error('Header file not found');
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                setBodyPadding();
+                initHamburgerMenu();
+                initScrollEffect();
+                
+                window.addEventListener('resize', function() {
+                    setBodyPadding();
+                });
+            })
+            .catch(error => {
+                console.warn('Header could not be loaded:', error);
+                document.getElementById('header-placeholder').innerHTML = 
+                    '<div style="background:#c8e6b5; color:#1e3a2f; padding:1rem; text-align:center; position:fixed; top:0; width:100%; z-index:10000;">⚠️ Header Not Found - Check header.html file</div>';
+                setBodyPadding();
+            });
+
+        // ===== LOAD FOOTER =====
+        fetch('footer.html')
+            .then(response => {
+                if (!response.ok) throw new Error('Footer file not found');
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+            })
+            .catch(error => {
+                console.warn('Footer could not be loaded:', error);
+                document.getElementById('footer-placeholder').innerHTML = 
+                    '<div style="background:#1e3a2f; color:#c8e6b5; padding:2rem; text-align:center;">⚠️ Footer Not Found - Check footer.html file</div>';
+            });
+
+        // ===== HAMBURGER MENU FUNCTIONALITY =====
+        function initHamburgerMenu() {
+            const hamburger = document.getElementById('hamburgerBtn');
+            const fullscreenMenu = document.getElementById('fullscreenMenu');
+            const closeBtn = document.getElementById('closeMenuBtn');
+            
+            if (!hamburger || !fullscreenMenu) return;
+            
+            function openMenu() {
+                fullscreenMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeMenu() {
+                fullscreenMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            hamburger.addEventListener('click', function(e) {
+                e.preventDefault();
+                openMenu();
+            });
+            
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    closeMenu();
+                });
+            }
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && fullscreenMenu.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+            
+            const mobileLinks = document.querySelectorAll('.mobile-nav-links a, .mobile-actions a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    closeMenu();
+                });
+            });
+            
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 1000 && fullscreenMenu.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+        }
+        
+        // ===== HEADER SCROLL EFFECT =====
+        function initScrollEffect() {
+            const header = document.querySelector('.growerhub-header');
+            if (!header) return;
+            
+            function handleScroll() {
+                if (window.scrollY > 20) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+            
+            window.addEventListener('scroll', handleScroll);
+            handleScroll();
+        }
+    });
+
+
+//=====================================================
+    // AOS
+    const aosScript = document.createElement('script');
+    aosScript.src = 'https://unpkg.com/aos@2.3.1/dist/aos.js';
+    document.head.appendChild(aosScript);
+    aosScript.onload = () => AOS.init({ duration: 800, once: false, mirror: true });
+
+    // Back to Top - Same as Crop Insights
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => backToTop.classList.toggle('show', window.scrollY > 500));
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Animated Progress Bars
+    const barObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                let n = 0, p = 0, k = 0, om = 0;
+                const nInt = setInterval(() => { if (n >= 72) clearInterval(nInt); else { n++; document.getElementById('nFill').style.width = n + '%'; document.getElementById('nValue').innerText = n + '%'; } }, 25);
+                const pInt = setInterval(() => { if (p >= 58) clearInterval(pInt); else { p++; document.getElementById('pFill').style.width = p + '%'; document.getElementById('pValue').innerText = p + '%'; } }, 25);
+                const kInt = setInterval(() => { if (k >= 65) clearInterval(kInt); else { k++; document.getElementById('kFill').style.width = k + '%'; document.getElementById('kValue').innerText = k + '%'; } }, 25);
+                const omInt = setInterval(() => { if (om >= 48) clearInterval(omInt); else { om++; document.getElementById('omFill').style.width = om + '%'; document.getElementById('omValue').innerText = om + '%'; } }, 25);
+                barObserver.unobserve(entry.target);
+            }
+        });
+    });
+    const testSection = document.querySelector('.test-results');
+    if (testSection) barObserver.observe(testSection);
+
+    // pH Marker Animation
+    const phObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const marker = document.getElementById('phMarker');
+                marker.style.left = '40%';
+                document.getElementById('phValue').innerText = '6.8';
+                phObserver.unobserve(entry.target);
+            }
+        });
+    });
+    const phSection = document.querySelector('.ph-scale-container');
+    if (phSection) phObserver.observe(phSection);
+
+    // All buttons redirect to 404
+    document.querySelectorAll('button').forEach(btn => {
+        if (!btn.hasAttribute('onclick')) btn.addEventListener('click', () => window.location.href = '404.html');
+    });
+</script>
+</body>
+</html>
